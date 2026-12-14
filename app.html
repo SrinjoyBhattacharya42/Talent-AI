@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentAI — Calm Technical Screening & Live Interview</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Outfit', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            brand: { 500: '#2dd4bf', 600: '#0d9488' },
+            aurora: {
+              mint: '#6ee7b7',
+              teal: '#2dd4bf',
+              sky: '#7dd3fc',
+              indigo: '#818cf8',
+              lavender: '#c4b5fd'
+            },
+            dark: {
+              950: '#090e1a',
+              900: '#0b1120',
+              850: '#0f172a',
+              800: '#162038',
+              700: '#1e293b'
+            }
+          },
+          boxShadow: {
+            'aurora-soft': '0 12px 32px rgba(45, 212, 191, 0.16), 0 4px 12px rgba(2, 6, 23, 0.35)',
+            'glass-card': '0 20px 50px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+            'glass-panel': '0 24px 60px rgba(2, 6, 23, 0.5), 0 0 36px rgba(45, 212, 191, 0.08)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React & Babel CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(45, 212, 191, 0.11), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 88% 12%, rgba(129, 140, 248, 0.13), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 50% 100%, rgba(167, 139, 250, 0.09), transparent 65%),
+        linear-gradient(180deg, #0b1120 0%, #0f172a 55%, #090e1a 100%);
+      background-attachment: fixed;
+    }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .font-editorial { font-family: 'Fraunces', Georgia, serif; }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-14px) scale(1.03); }
+    }
+    @keyframes gentleBreathe {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.62; transform: scale(1.03); }
+    }
+
+    .animate-fadeIn { animation: fadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-float { animation: floatOrb 11s ease-in-out infinite; }
+    .animate-pulseGlow { animation: gentleBreathe 8s ease-in-out infinite; }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(22, 32, 56, 0.68), rgba(13, 20, 38, 0.84));
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 22px 54px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+    .glass-panel:hover {
+      border-color: rgba(94, 234, 212, 0.28);
+      box-shadow: 0 26px 64px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 32px rgba(45, 212, 191, 0.08);
+    }
+
+    .pro-card {
+      background: linear-gradient(155deg, rgba(24, 35, 60, 0.68), rgba(14, 22, 42, 0.82));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      box-shadow: 0 16px 42px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .pro-card:hover {
+      border-color: rgba(129, 140, 248, 0.3);
+      box-shadow: 0 22px 52px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-aurora {
+      background: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 52%, #6366f1 100%);
+      box-shadow: 0 10px 28px rgba(20, 184, 166, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .btn-aurora:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .serene-dots {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Gentle Custom Scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, rgba(45, 212, 191, 0.55), rgba(129, 140, 248, 0.55)); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(to bottom, rgba(94, 234, 212, 0.8), rgba(165, 180, 252, 0.8)); }
+  </style>
+</head>
+<body class="bg-[#0b1120] text-slate-100 min-h-screen selection:bg-teal-400/30 selection:text-white relative overflow-x-hidden serene-dots">
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // Support both http://localhost:8080 and direct file:// opening via index.html
+    const IS_FILE_PROTOCOL = window.location.protocol === 'file:';
+    const API_BASE = IS_FILE_PROTOCOL ? 'http://localhost:5000' : '';
+    const apiUrl = (endpointPath) => `${API_BASE}${endpointPath}`;
+
+    // Database Key for persistent storage
+    const DB_STORAGE_KEY = 'talentai_applicant_database_v2';
+
+    // Seed Data
+    const INITIAL_SEED_APPLICANTS = [
+      {
+        id: 'app-001',
+        savedAt: '2026-07-22 10:15 AM',
+        name: 'Sarah Jenkins',
+        email: 'sarah.j@techcorp.io',
+        phone: '+1 (555) 492-1092',
+        domain: 'Frontend & React Architecture',
+        title: 'Lead Frontend Architect',
+        qualityScore: 96,
+        atsMatchScore: 94,
+        status: 'RECOMMENDED HIRE',
+        overallScore: 94,
+        skills: ['React 18', 'TypeScript', 'Next.js', 'Tailwind CSS', 'WebSockets', 'GraphQL'],
+        summary: 'Senior Frontend Architect with 7 years experience engineering React micro-frontends and real-time canvas visualizers.',
+        questions: [
+          {
+            id: 'q1',
+            category: 'System Design',
+            text: 'Question 1/5: How would you design a real-time collaborative document editor supporting 10,000 concurrent users?',
+            expectedKeyPoints: ['CRDTs or Operational Transformation', 'WebSockets with Redis Pub/Sub', 'Vector Clocks'],
+            googleBenchmarkSolution: 'Operational Transformation (OT) or CRDTs for local optimistic UI updates + WebSockets + Redis Pub/Sub.'
+          },
+          {
+            id: 'q2',
+            category: 'Performance',
+            text: 'Question 2/5: How do you eliminate layout thrashing when rendering 10,000 live updating DOM nodes?',
+            expectedKeyPoints: ['Virtualization (react-window)', 'CSS contain property', 'requestAnimationFrame batching'],
+            googleBenchmarkSolution: 'List virtualization + CSS contain: strict + requestAnimationFrame DOM batching.'
+          }
+        ],
+        evaluations: [
+          {
+            questionText: 'How would you design a real-time collaborative document editor?',
+            score: 9.5,
+            verdict: 'PASSED',
+            candidateAnswerText: 'I would use CRDTs (Yjs) with WebSocket connections and a Redis Pub/Sub backplane for real-time document synchronization.',
+            feedback: '✔ PASSED (9.5/10): Excellent response covering CRDTs and WebSocket Pub/Sub scaling.'
+          }
+        ]
+      },
+      {
+        id: 'app-002',
+        savedAt: '2026-07-22 02:40 PM',
+        name: 'Dr. Aris Vance',
+        email: 'aris.vance@deepmind-labs.ai',
+        phone: '+1 (555) 910-3344',
+        domain: 'AI & LLM Systems Engineering',
+        title: 'Senior AI Research Scientist',
+        qualityScore: 98,
+        atsMatchScore: 96,
+        status: 'RECOMMENDED HIRE',
+        overallScore: 96,
+        skills: ['Python', 'PyTorch', 'LLMs', 'RAG Pipelines', 'Vector DBs', 'FastAPI'],
+        summary: 'AI Specialist specializing in LLM RAG pipelines, fine-tuning Llama-3, and multi-modal speech integration.',
+        questions: [
+          {
+            id: 'q1',
+            category: 'RAG Architecture',
+            text: 'Question 1/5: How do you optimize semantic search retrieval latency over 1 million technical documents?',
+            expectedKeyPoints: ['Hybrid Sparse-Dense Search', 'HNSW Vector Indexing', 'Cross-Encoder Reranking'],
+            googleBenchmarkSolution: 'Hybrid Sparse (BM25) + Dense vector retrieval + HNSW graph indexing + Cohere Cross-Encoder reranking.'
+          }
+        ],
+        evaluations: [
+          {
+            questionText: 'How do you optimize semantic search retrieval latency?',
+            score: 9.8,
+            verdict: 'PASSED',
+            candidateAnswerText: 'Using HNSW vector indices combined with BM25 hybrid search and Cohere reranking.',
+            feedback: '✔ PASSED (9.8/10): World-class RAG architecture response.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // SEPARATE MOCK INTERVIEW & ENGINEERING NOTES (NOT IN GRADED ROUNDS)
+    // =========================================================================
+    const MOCK_ENGINEERING_NOTES = [
+      {
+        id: 'note-sys',
+        domain: 'System Design',
+        title: 'Scalability & Distributed Patterns',
+        summary: 'Core building blocks for high-throughput, fault-tolerant architectures.',
+        bullets: [
+          'Use CDN + L7 Load Balancers + stateless compute nodes for horizontal elasticity.',
+          'Prefer consistent hashing when sharding caches or stateful partitions to minimize key reshuffling.',
+          'Cache-aside (lazy load) vs Write-through: always add jittered TTLs and single-flight locks to prevent cache stampedes.',
+          'Backpressure & Resilience: pair bounded queues with timeouts, jittered exponential backoff, and circuit breakers.'
+        ],
+        cheatSheet: 'L1 cache ~1ns • RAM ~100ns • SSD ~100µs • Intra-region RPC ~0.5ms • Cross-region ~60-150ms'
+      },
+      {
+        id: 'note-dsa',
+        domain: 'Algorithms',
+        title: 'Complexity & Core Data Structures',
+        summary: 'Quick mental models for selecting optimal structures under latency/memory bounds.',
+        bullets: [
+          'Min/Max Heap: O(log N) push/pop, ideal for K-way merge, top-K streams, and median maintenance.',
+          'Monotonic Stack / Deque: O(N) amortized for sliding-window max/min and next-greater-element problems.',
+          'Union-Find (Disjoint Set) with path compression + union by rank: near O(1) α(N) dynamic connectivity.',
+          'Binary Search on Answer Space: apply whenever a feasibility predicate is monotonic across sorted bounds.'
+        ],
+        cheatSheet: '10^8 simple ops ≈ 1s • N ≤ 10^5 allows O(N log N) • N ≤ 10^3 allows O(N²)'
+      },
+      {
+        id: 'note-db',
+        domain: 'Databases',
+        title: 'Storage Engines, B-Trees & LSM-Trees',
+        summary: 'How relational and write-optimized engines trade read, write, and space amplification.',
+        bullets: [
+          'B+Trees (Postgres/MySQL InnoDB): balanced page reads (3-4 hops for billions of rows), predictable point/range reads.',
+          'LSM-Trees (RocksDB/Cassandra): sequential MemTable + SSTable writes for high ingest throughput; uses Bloom filters + compaction.',
+          'Covering Indexes include all SELECT columns so queries resolve via Index-Only Scan without heap fetches.',
+          'Avoid deep OFFSET pagination; use keyset/cursor pagination (WHERE (created_at, id) < (...)) for constant latency.'
+        ],
+        cheatSheet: 'Rule of thumb: B-Tree for read-heavy OLTP • LSM-Tree for write-heavy time-series/telemetry'
+      },
+      {
+        id: 'note-fe',
+        domain: 'Frontend',
+        title: 'Browser Critical Rendering Path & Core Web Vitals',
+        summary: 'From raw HTML bytes to 60fps composited pixels on screen.',
+        bullets: [
+          'DOM + CSSOM merge into the Render Tree -> Layout (geometry) -> Paint (layers) -> Composite (GPU).',
+          '<script defer> downloads in parallel and runs in order after HTML parse; <script async> runs immediately on download.',
+          'Animate transform and opacity to stay on the GPU compositor thread and skip Layout/Paint.',
+          'Core Web Vitals: LCP < 2.5s (loading), INP < 200ms (interactivity), CLS < 0.1 (visual stability).'
+        ],
+        cheatSheet: '16.6ms budget per frame at 60Hz • Keep main-thread tasks < 50ms'
+      },
+      {
+        id: 'note-be',
+        domain: 'Backend & APIs',
+        title: 'Idempotent APIs, Webhooks & Reliability',
+        summary: 'Designing safe contracts across unreliable networks and retries.',
+        bullets: [
+          'Accept an Idempotency-Key header on POST mutations and store request hash + response atomically.',
+          'Sign webhooks with HMAC-SHA256 + timestamp tolerance window to block replay and spoofing attacks.',
+          'Use HTTP 429 with Retry-After and standard problem+json (RFC 9457) error payloads.',
+          'Cursor-based pagination avoids skipped or duplicated items when rows insert mid-scroll.'
+        ],
+        cheatSheet: 'GET/PUT/DELETE should be idempotent • POST becomes idempotent via Idempotency-Key'
+      },
+      {
+        id: 'note-sec',
+        domain: 'Security & Cloud',
+        title: 'OAuth 2.0 PKCE, TLS 1.3 & Traffic Path',
+        summary: 'Modern authentication and edge-to-origin request lifecycle.',
+        bullets: [
+          'PKCE binds an authorization code to a cryptographic code_verifier / SHA-256 code_challenge for public SPAs/mobile apps.',
+          'TLS 1.3 completes encrypted key exchange in 1-RTT (0-RTT resumption optional), removing legacy weak ciphers.',
+          'Store refresh tokens in HttpOnly, Secure, SameSite cookies; keep short-lived access tokens scoped cleanly.',
+          'Zero-trust services validate JWT signatures, audience (aud), issuer (iss), and expiration at every gateway/service.'
+        ],
+        cheatSheet: 'DNS -> TCP SYN/ACK -> TLS 1.3 1-RTT -> L7 LB Health Check -> Upstream Service'
+      }
+    ];
+
+    const MOCK_PRACTICE_QUESTIONS = [
+      {
+        id: 'mock-sys-1',
+        domain: 'System Design',
+        difficulty: 'Medium',
+        prompt: 'Design a URL Shortener (like bit.ly) supporting 50,000 redirects/sec with custom aliases and click analytics.',
+        hints: ['Base62 encoding or distributed ID generator (Snowflake)', 'Cache-aside Redis for hot short codes + HTTP 301 vs 302', 'Async Kafka/stream pipeline for click analytics'],
+        referenceAnswer: 'Generate unique 64-bit IDs (Snowflake or range allocator) encoded in Base62 (7 chars ≈ 3.5T URLs) and validate custom aliases via unique index. Serve redirects from Redis cache-aside (using 302 if real-time analytics matter, or 301 for edge caching), and emit click events asynchronously to Kafka/ClickHouse so redirects stay sub-10ms.'
+      },
+      {
+        id: 'mock-dsa-1',
+        domain: 'Algorithms',
+        difficulty: 'Medium',
+        prompt: 'How do you merge K sorted arrays or streams (total N elements) efficiently, and what is the time and space complexity?',
+        hints: ['Min-Heap (Priority Queue) of size K', 'Push (value, arrayIdx, elemIdx) and pop minimum', 'O(N log K) time and O(K) auxiliary space'],
+        referenceAnswer: 'Maintain a Min-Heap of size at most K holding the current smallest unconsumed element from each array along with its (arrayIndex, elementIndex). Repeatedly pop the minimum element in O(log K) and push the next element from that same array. Total time: O(N log K), auxiliary heap space: O(K).'
+      },
+      {
+        id: 'mock-db-1',
+        domain: 'Databases',
+        difficulty: 'Hard',
+        prompt: 'Compare B-Tree and LSM-Tree storage engines. Why do write-heavy telemetry or logging systems often prefer LSM-Trees?',
+        hints: ['Random in-place page writes vs sequential append-only MemTable/WAL + SSTables', 'Write amplification vs read amplification + Bloom filters', 'Background compaction trade-offs'],
+        referenceAnswer: 'B-Trees update fixed-size pages in-place, offering fast predictable reads (O(log N) page hops) at the cost of random disk I/O and higher write amplification under heavy inserts. LSM-Trees buffer writes in an in-memory MemTable + sequential WAL and flush immutable SSTables sequentially, yielding much higher write throughput; reads check MemTable + Bloom filters across SSTables while background compaction merges levels.'
+      },
+      {
+        id: 'mock-fe-1',
+        domain: 'Frontend',
+        difficulty: 'Medium',
+        prompt: 'Walk through the browser Critical Rendering Path and explain how async vs defer scripts impact FCP and LCP.',
+        hints: ['DOM + CSSOM -> Render Tree -> Layout -> Paint -> Composite', 'Parser-blocking <script> vs async vs defer execution order', 'Preload critical CSS/hero assets for LCP'],
+        referenceAnswer: 'The browser parses HTML into DOM and CSS into CSSOM, combines visible nodes into the Render Tree, computes Layout geometry, Paints layers, and Composites on the GPU. Normal <script> blocks HTML parsing; async downloads in parallel and interrupts parsing immediately when ready; defer downloads in parallel and executes in document order only after HTML parsing completes, keeping FCP and LCP fast.'
+      },
+      {
+        id: 'mock-be-1',
+        domain: 'Backend & APIs',
+        difficulty: 'Medium',
+        prompt: 'How do you design an idempotent payment webhook receiver and cursor-paginated transaction listing API?',
+        hints: ['HMAC signature + timestamp verification', 'Idempotency key / event_id unique constraint in DB', 'Cursor (keyset) pagination instead of OFFSET'],
+        referenceAnswer: 'Verify the webhook HMAC-SHA256 signature and timestamp header first, then persist the unique event_id in a transactional inbox/dedup table so duplicate deliveries return 200 OK without double-charging. For listing transactions, use cursor-based keyset pagination (e.g., WHERE (created_at, id) < cursor) so new incoming rows never cause skipped or duplicated pages.'
+      },
+      {
+        id: 'mock-sec-1',
+        domain: 'Security & Cloud',
+        difficulty: 'Hard',
+        prompt: 'Explain how OAuth 2.0 Authorization Code Flow with PKCE protects public SPAs and mobile apps against code interception.',
+        hints: ['High-entropy code_verifier + SHA-256 code_challenge', 'Token endpoint verifies verifier matches challenge', 'No embedded client_secret in browser/mobile bundle'],
+        referenceAnswer: 'Public clients (SPAs/mobile) cannot safely store a client_secret. Before redirecting to /authorize, the client generates a random code_verifier and sends its SHA-256 hash (code_challenge). When exchanging the returned authorization code at /token, the client submits the original code_verifier; the auth server hashes it and rejects any attacker who intercepted the code without the verifier.'
+      }
+    ];
+
+    function evaluateMockPractice(mockQ, answerText) {
+      const text = String(answerText || '').trim();
+      const lower = text.toLowerCase();
+      if (text.length < 15) {
+        return {
+          level: 'Needs More Detail',
+          tone: 'amber',
+          matched: [],
+          missing: mockQ.hints,
+          note: 'Try writing 2-3 sentences covering the core architecture or algorithm before checking the benchmark.'
+        };
+      }
+      const matched = [];
+      const missing = [];
+      mockQ.hints.forEach(h => {
+        const keywords = h.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 3);
+        if (keywords.some(k => lower.includes(k))) matched.push(h);
+        else missing.push(h);
+      });
+      const ratio = matched.length / Math.max(1, mockQ.hints.length);
+      if (ratio >= 0.66) {
+        return {
+          level: 'Strong Practice Answer',
+          tone: 'emerald',
+          matched,
+          missing,
+          note: `Great self-practice! You covered ${matched.length}/${mockQ.hints.length} key engineering concepts.`
+        };
+      }
+      return {
+        level: 'Good Start — Expand Key Concepts',
+        tone: 'sky',
+        matched,
+        missing,
+        note: `You touched on ${matched.length}/${mockQ.hints.length} core points. Review the hints and reference note below to sharpen your explanation.`
+      };
+    }
+
+    const MODEL_STOPWORDS = new Set([
+      'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'has', 'have',
+      'how', 'in', 'into', 'is', 'it', 'its', 'of', 'on', 'or', 'per', 'so', 'such',
+      'that', 'the', 'their', 'them', 'then', 'there', 'these', 'this', 'to', 'use',
+      'using', 'via', 'when', 'where', 'which', 'while', 'with', 'would', 'you', 'your'
+    ]);
+
+    function tokenizeEngineering(text = '') {
+      const cleaned = String(text)
+        .toLowerCase()
+        .replace(/[^a-z0-9()+\-/#.]+/g, ' ')
+        .trim();
+      if (!cleaned) return [];
+      const raw = cleaned.split(/\s+/).filter(t => t.length > 1 && !MODEL_STOPWORDS.has(t));
+      const tokens = [...raw];
+      for (let i = 0; i < raw.length - 1; i++) {
+        tokens.push(`${raw[i]}_${raw[i + 1]}`);
+      }
+      return tokens;
+    }
+
+    function computeTfIdfClient(text, idfMap) {
+      const tokens = tokenizeEngineering(text);
+      if (!tokens.length || !idfMap) return {};
+      const tf = {};
+      tokens.forEach(t => { tf[t] = (tf[t] || 0) + 1; });
+      const vec = {};
+      let normSq = 0;
+      for (const [tok, count] of Object.entries(tf)) {
+        const idf = idfMap[tok];
+        if (idf === undefined) continue;
+        const w = (count / tokens.length) * idf;
+        vec[tok] = w;
+        normSq += w * w;
+      }
+      const norm = Math.sqrt(normSq);
+      if (norm > 0) {
+        for (const tok of Object.keys(vec)) vec[tok] /= norm;
+      }
+      return vec;
+    }
+
+    function cosineSimClient(vecA, vecB) {
+      if (!vecA || !vecB) return 0;
+      let dot = 0;
+      for (const [tok, v] of Object.entries(vecA)) {
+        if (vecB[tok] !== undefined) dot += v * vecB[tok];
+      }
+      return Math.max(0, Math.min(1, dot));
+    }
+
+    function selectQuestionsFromTrainedModel(model, profileText = '', count = 5) {
+      if (!model || !model.questions || !model.questions.length) return null;
+      const profileVec = computeTfIdfClient(profileText, model.idf);
+      const profileLower = profileText.toLowerCase();
+      const scored = model.questions.map(q => {
+        const tagBonus = (q.tags || []).reduce((acc, tag) => (
+          profileLower.includes(tag.replace(/-/g, ' ')) || profileLower.includes(tag) ? acc + 0.15 : acc
+        ), 0);
+        return { q, relevance: cosineSimClient(profileVec, q.referenceVector) + tagBonus };
+      }).sort((a, b) => b.relevance - a.relevance);
+
+      const selected = [];
+      const usedCategories = new Set();
+      for (const item of scored) {
+        if (selected.length >= count) break;
+        if (!usedCategories.has(item.q.category)) {
+          selected.push(item.q);
+          usedCategories.add(item.q.category);
+        }
+      }
+      for (const item of scored) {
+        if (selected.length >= count) break;
+        if (!selected.includes(item.q)) selected.push(item.q);
+      }
+      return selected.map((q, idx) => ({
+        ...q,
+        text: q.text.startsWith('Question ') ? q.text : `Question ${idx + 1}/${selected.length}: ${q.text}`
+      }));
+    }
+
+    // Evaluator Function (Trained TF-IDF + Concept Rubric Model with Heuristic Fallback)
+    function evaluateAnswerStrict(question, answerText, trainedModel = null) {
+      const text = answerText.trim();
+      const textLower = text.toLowerCase();
+
+      const nonsenseWords = ['idk', 'dont know', "don't know", 'no idea', 'not sure', 'whatever', 'asdf', 'test', 'blah', 'foo', 'bar', 'wrong', 'no'];
+      const isNonsense = text.length < 15 || nonsenseWords.some(w => textLower === w || new RegExp(`\\b${w}\\b`, 'i').test(textLower));
+
+      if (isNonsense) {
+        return {
+          score: 0,
+          verdict: 'FAILED',
+          statusBadge: '✖ WRONG ANSWER (FAILED: 0/10)',
+          badgeClass: 'bg-rose-500/20 text-rose-400 border-rose-500/60 shadow-lg shadow-rose-500/20 animate-pulse',
+          feedback: '✖ FAILED (0/10 MARKS): Answer is incorrect, insufficient, or off-topic. Fails Google technical criteria.',
+          googleSolution: question.googleBenchmarkSolution
+        };
+      }
+
+      // Match concepts using trained conceptAliases + fallback keyword tokens
+      const modelQ = trainedModel?.questions?.find(mq => mq.id === question.id) || question;
+      const aliasesMap = modelQ.conceptAliases || {};
+      let matchedCount = 0;
+      const missingConcepts = [];
+      (modelQ.expectedKeyPoints || []).forEach(kp => {
+        const aliases = aliasesMap[kp] || [];
+        const words = kp.toLowerCase().split(/[^a-z0-9()+\-/]+/).filter(w => w.length > 3 && !MODEL_STOPWORDS.has(w));
+        const hit = aliases.some(a => textLower.includes(a.toLowerCase())) || words.some(w => textLower.includes(w));
+        if (hit) matchedCount++;
+        else missingConcepts.push(kp);
+      });
+
+      const totalRequired = (modelQ.expectedKeyPoints || []).length || 1;
+      const matchRatio = matchedCount / totalRequired;
+
+      // Use trained TF-IDF cosine similarity + learned weights when available
+      if (trainedModel && trainedModel.idf && trainedModel.weights) {
+        const ansVec = computeTfIdfClient(text, trainedModel.idf);
+        const refVec = modelQ.referenceVector || computeTfIdfClient(
+          `${modelQ.text || ''} ${modelQ.googleBenchmarkSolution || ''} ${(modelQ.expectedKeyPoints || []).join(' ')}`,
+          trainedModel.idf
+        );
+        const similarity = cosineSimClient(ansVec, refVec);
+
+        if (matchedCount === 0 && similarity < 0.08) {
+          return {
+            score: 0,
+            verdict: 'FAILED',
+            statusBadge: '✖ WRONG ANSWER (FAILED: 0/10)',
+            badgeClass: 'bg-rose-500/20 text-rose-400 border-rose-500/60 shadow-lg shadow-rose-500/20',
+            feedback: '✖ FAILED (0/10 MARKS): Completely incorrect answer. Mentioned 0 required technical concepts.',
+            googleSolution: modelQ.googleBenchmarkSolution
+          };
+        }
+
+        const w = trainedModel.weights;
+        const rawScore = (w.bias || 0) + (w.conceptWeight * matchRatio) + (w.similarityWeight * similarity);
+        const score = Math.max(0, Math.min(10, Math.round(rawScore)));
+        const simPct = Math.round(similarity * 100);
+
+        if (score >= 7 && matchRatio >= 0.6) {
+          return {
+            score,
+            verdict: 'PASSED',
+            statusBadge: '✔ CORRECT ANSWER (PASSED)',
+            badgeClass: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/60 shadow-lg shadow-emerald-500/20',
+            feedback: `✔ PASSED (${score}/10 MARKS): Strong engineering answer (${matchedCount}/${totalRequired} concepts, ${simPct}% semantic match).`,
+            googleSolution: modelQ.googleBenchmarkSolution
+          };
+        }
+
+        return {
+          score,
+          verdict: score < 4 ? 'FAILED' : 'PARTIAL',
+          statusBadge: score < 4 ? '✖ WRONG ANSWER (FAILED)' : '⚠️ PARTIAL CREDIT / INCOMPLETE',
+          badgeClass: score < 4 ? 'bg-rose-500/20 text-rose-400 border-rose-500/60' : 'bg-amber-500/20 text-amber-400 border-amber-500/60',
+          feedback: score < 4
+            ? `✖ FAILED (${score}/10 MARKS): Missing critical engineering concepts (${missingConcepts.join('; ')}).`
+            : `⚠️ INCOMPLETE (${score}/10 MARKS): Covered ${matchedCount}/${totalRequired} concepts (${simPct}% semantic match). Missing: ${missingConcepts.join('; ') || 'depth'}.`,
+          googleSolution: modelQ.googleBenchmarkSolution
+        };
+      }
+
+      if (matchedCount === 0) {
+        return {
+          score: 0,
+          verdict: 'FAILED',
+          statusBadge: '✖ WRONG ANSWER (FAILED: 0/10)',
+          badgeClass: 'bg-rose-500/20 text-rose-400 border-rose-500/60 shadow-lg shadow-rose-500/20',
+          feedback: '✖ FAILED (0/10 MARKS): Completely incorrect answer. Mentioned 0 required technical concepts.',
+          googleSolution: question.googleBenchmarkSolution
+        };
+      } else if (matchRatio < 0.6) {
+        const score = Math.round(matchRatio * 10 * 0.6);
+        return {
+          score,
+          verdict: score < 4 ? 'FAILED' : 'PARTIAL',
+          statusBadge: score < 4 ? '✖ WRONG ANSWER (FAILED)' : '⚠️ PARTIAL CREDIT / INCOMPLETE',
+          badgeClass: score < 4 ? 'bg-rose-500/20 text-rose-400 border-rose-500/60' : 'bg-amber-500/20 text-amber-400 border-amber-500/60',
+          feedback: `⚠️ INCOMPLETE (${score}/10 MARKS): Missing key technical concepts. Covered ${matchedCount} of ${totalRequired} requirements.`,
+          googleSolution: question.googleBenchmarkSolution
+        };
+      } else {
+        const score = Math.min(10, Math.round(6 + matchRatio * 4));
+        return {
+          score,
+          verdict: 'PASSED',
+          statusBadge: '✔ CORRECT ANSWER (PASSED)',
+          badgeClass: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/60 shadow-lg shadow-emerald-500/20',
+          feedback: `✔ PASSED (${score}/10 MARKS): Excellent answer meeting Google technical standards!`,
+          googleSolution: question.googleBenchmarkSolution
+        };
+      }
+    }
+
+    // Main App
+    function RecruiterApp() {
+      // Load Applicant Database from persistent localStorage
+      const [applicantDb, setApplicantDb] = useState(() => {
+        try {
+          const saved = localStorage.getItem(DB_STORAGE_KEY);
+          if (saved) return JSON.parse(saved);
+        } catch (e) {}
+        return INITIAL_SEED_APPLICANTS;
+      });
+
+      const [activeTab, setActiveTab] = useState('drop-zone'); // drop-zone, questions, interview, report, database
+      const [currentCandidate, setCurrentCandidate] = useState(INITIAL_SEED_APPLICANTS[0]);
+      const [interviewQuestions, setInterviewQuestions] = useState(INITIAL_SEED_APPLICANTS[0].questions);
+      const [currentQIndex, setCurrentQIndex] = useState(0);
+      const [candidateAnswer, setCandidateAnswer] = useState('');
+      const [evaluations, setEvaluations] = useState([]);
+      const [trainedModel, setTrainedModel] = useState(null);
+      const [faceConfidence, setFaceConfidence] = useState(0);
+      const [identityMatch, setIdentityMatch] = useState(null);
+      const faceModelRef = useRef({
+        weights: [1.123, 2.8679, 2.503, 4.2332, 3.9771, 1.4271, -0.7856, -0.3529],
+        bias: -5.9387,
+        smoothing: { emaAlpha: 0.35, verifyThreshold: 0.62, dropThreshold: 0.35, identityMatchThreshold: 0.82 }
+      });
+      const prevGrayFrameRef = useRef(null);
+      const emaScoreRef = useRef(0);
+      const verifiedStateRef = useRef(false);
+      const enrolledFaceRef = useRef(null);
+      const lastCaptureAtRef = useRef(0);
+
+      useEffect(() => {
+        fetch(IS_FILE_PROTOCOL ? apiUrl('/api/model/nlp-bundle') : '/server/data/trained_model.json')
+          .then(res => (res.ok ? res.json() : null))
+          .then(modelData => {
+            if (modelData && modelData.questions) {
+              setTrainedModel(modelData);
+            }
+          })
+          .catch(() => {});
+
+        fetch(IS_FILE_PROTOCOL ? apiUrl('/api/model/face-bundle') : '/server/data/trained_face_model.json')
+          .then(res => (res.ok ? res.json() : null))
+          .then(faceData => {
+            if (faceData && Array.isArray(faceData.weights)) {
+              faceModelRef.current = faceData;
+            }
+          })
+          .catch(() => {});
+      }, []);
+      const [isAnalyzing, setIsAnalyzing] = useState(false);
+      const [isDragging, setIsDragging] = useState(false);
+      const [uploadedResumeName, setUploadedResumeName] = useState('');
+      const [cheatingTerminated, setCheatingTerminated] = useState(false);
+      const [cheatingReason, setCheatingReason] = useState('');
+      const [mockDomainFilter, setMockDomainFilter] = useState('All');
+      const [mockSubView, setMockSubView] = useState('split'); // split, notes, practice
+      const [activeMockId, setActiveMockId] = useState(MOCK_PRACTICE_QUESTIONS[0].id);
+      const [mockAnswersMap, setMockAnswersMap] = useState({});
+      const [mockResultsMap, setMockResultsMap] = useState({});
+      const [mockRevealMap, setMockRevealMap] = useState({});
+      const [dbSearch, setDbSearch] = useState('');
+      const [dbFilterStatus, setDbFilterStatus] = useState('All');
+      const [selectedDbRecord, setSelectedDbRecord] = useState(null);
+      const [presenceStatus, setPresenceStatus] = useState('Checking camera...');
+      const [cameraEnabled, setCameraEnabled] = useState(false);
+      const [cameraVerified, setCameraVerified] = useState(false);
+      const [cameraError, setCameraError] = useState('');
+      const [captureCount, setCaptureCount] = useState(0);
+      const videoRef = useRef(null);
+      const mirrorVideoRef = useRef(null);
+      const canvasRef = useRef(null);
+      const streamRef = useRef(null);
+      const hasUploadedResume = Boolean(uploadedResumeName);
+      const canAccessInterview = hasUploadedResume && cameraEnabled && cameraVerified && !cheatingTerminated && faceConfidence >= 60;
+      const canAccessSummary = hasUploadedResume || Boolean(selectedDbRecord) || cheatingTerminated;
+
+      // Login & Auth State
+      const [authUser, setAuthUser] = useState(() => {
+        try {
+          const u = localStorage.getItem('talentai_auth_user');
+          if (!u) return null;
+          const parsed = JSON.parse(u);
+          return parsed && typeof parsed === 'object' ? parsed : null;
+        } catch (e) {
+          localStorage.removeItem('talentai_auth_user');
+          localStorage.removeItem('talentai_auth_token');
+          return null;
+        }
+      });
+
+      useEffect(() => {
+        if (videoRef.current && streamRef.current && videoRef.current.srcObject !== streamRef.current) {
+          videoRef.current.srcObject = streamRef.current;
+          videoRef.current.play().catch(() => {});
+        }
+        if (activeTab === 'interview' && mirrorVideoRef.current && streamRef.current) {
+          mirrorVideoRef.current.srcObject = streamRef.current;
+          mirrorVideoRef.current.play().catch(() => {});
+        }
+      }, [activeTab, cameraEnabled, authUser]);
+      const [showLoginModal, setShowLoginModal] = useState(false);
+      const [isRegisterMode, setIsRegisterMode] = useState(false);
+      const [loginEmail, setLoginEmail] = useState('');
+      const [loginPassword, setLoginPassword] = useState('');
+      const [loginName, setLoginName] = useState('');
+      const [loginRole, setLoginRole] = useState('Recruiter');
+      const [loginStatusMsg, setLoginStatusMsg] = useState('');
+      const isAdmin = (authUser?.role || '').toLowerCase() === 'admin';
+      const canViewBackend = ['admin', 'developer', 'interviewer', 'recruiter', 'hr manager'].includes((authUser?.role || '').toLowerCase());
+      const [backendOverview, setBackendOverview] = useState(null);
+
+      const loadBackendData = async () => {
+        if (!canViewBackend) return;
+        const token = localStorage.getItem('talentai_auth_token');
+        if (!token) return;
+        const headers = { Authorization: `Bearer ${token}` };
+        try {
+          const [appRes, ovRes] = await Promise.all([
+            fetch(apiUrl('/api/applicants'), { headers }),
+            fetch(apiUrl('/api/backend/overview'), { headers })
+          ]);
+          if (appRes.ok) {
+            const appData = await appRes.json();
+            if (appData.success && Array.isArray(appData.applicants) && appData.applicants.length > 0) {
+              setApplicantDb(prev => {
+                const byId = new Map();
+                appData.applicants.forEach(a => byId.set(a.id, a));
+                prev.forEach(a => { if (!byId.has(a.id)) byId.set(a.id, a); });
+                return Array.from(byId.values());
+              });
+            }
+          }
+          if (ovRes.ok) {
+            const ovData = await ovRes.json();
+            if (ovData.success) setBackendOverview(ovData);
+          }
+        } catch {}
+      };
+
+      useEffect(() => {
+        const token = localStorage.getItem('talentai_auth_token');
+        if (authUser && token) {
+          fetch(apiUrl('/api/auth/me'), { headers: { Authorization: `Bearer ${token}` } })
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => {
+              if (data && data.success && data.user) {
+                setAuthUser(data.user);
+                localStorage.setItem('talentai_auth_user', JSON.stringify(data.user));
+              } else {
+                resetAuthSession();
+              }
+            })
+            .catch(() => {});
+        } else if (authUser && !token) {
+          resetAuthSession();
+        }
+        loadBackendData();
+      }, [authUser?.id]);
+
+      const resetAuthSession = () => {
+        setAuthUser(null);
+        setUploadedResumeName('');
+        setSelectedDbRecord(null);
+        setEvaluations([]);
+        setCheatingTerminated(false);
+        setCheatingReason('');
+        setActiveTab('drop-zone');
+        localStorage.removeItem('talentai_auth_user');
+        localStorage.removeItem('talentai_auth_token');
+      };
+
+      const [googleConfig, setGoogleConfig] = useState({ enabled: false, clientId: '' });
+      const [showGoogleConnect, setShowGoogleConnect] = useState(false);
+      const [googleEmail, setGoogleEmail] = useState('');
+      const [googleName, setGoogleName] = useState('');
+      const googleBtnContainerRef = useRef(null);
+
+      const handleGoogleAuth = async (payload) => {
+        setLoginStatusMsg('');
+        try {
+          const res = await fetch(apiUrl('/api/auth/google'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (res.ok && data.success && data.user) {
+            setAuthUser(data.user);
+            localStorage.setItem('talentai_auth_user', JSON.stringify(data.user));
+            if (data.token) localStorage.setItem('talentai_auth_token', data.token);
+            setShowGoogleConnect(false);
+            setLoginStatusMsg('✔ Connected with Google!');
+            setTimeout(() => setShowLoginModal(false), 600);
+          } else {
+            setLoginStatusMsg(data.message || 'Google sign-in failed.');
+          }
+        } catch {
+          setLoginStatusMsg('✖ Unable to reach Google authentication service.');
+        }
+      };
+
+      useEffect(() => {
+        fetch(apiUrl('/api/auth/google/config'))
+          .then(res => (res.ok ? res.json() : null))
+          .then(cfg => {
+            if (cfg && cfg.success) setGoogleConfig({ enabled: Boolean(cfg.enabled), clientId: cfg.clientId || '' });
+          })
+          .catch(() => {});
+      }, []);
+
+      useEffect(() => {
+        if (!googleConfig.enabled || !googleConfig.clientId || !window.google?.accounts?.id) return;
+        try {
+          window.google.accounts.id.initialize({
+            client_id: googleConfig.clientId,
+            callback: (response) => {
+              if (response?.credential) {
+                handleGoogleAuth({ credential: response.credential });
+              }
+            }
+          });
+          if (googleBtnContainerRef.current) {
+            googleBtnContainerRef.current.innerHTML = '';
+            window.google.accounts.id.renderButton(googleBtnContainerRef.current, {
+              theme: 'filled_black',
+              size: 'large',
+              shape: 'pill',
+              text: 'continue_with',
+              width: 340
+            });
+          }
+        } catch {}
+      }, [googleConfig, authUser, showLoginModal]);
+
+      const handleAuthSubmit = async (e) => {
+        e.preventDefault();
+        setLoginStatusMsg('');
+
+        const endpoint = apiUrl(isRegisterMode ? '/api/auth/register' : '/api/auth/login');
+        const payload = isRegisterMode 
+          ? { name: loginName, email: loginEmail, password: loginPassword }
+          : { email: loginEmail, password: loginPassword };
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (res.ok && data.success && data.user) {
+            setAuthUser(data.user);
+            localStorage.setItem('talentai_auth_user', JSON.stringify(data.user));
+            if (data.token) localStorage.setItem('talentai_auth_token', data.token);
+            setLoginStatusMsg('✔ Signed in successfully!');
+            setTimeout(() => setShowLoginModal(false), 600);
+            return;
+          } else {
+            setLoginStatusMsg(data.message || 'Authentication failed');
+          }
+        } catch (err) {
+          setLoginStatusMsg('✖ Unable to reach authentication service. Please ensure the server is running.');
+        }
+      };
+
+      useEffect(() => {
+        if (activeTab === 'interview') {
+          if (cheatingTerminated) {
+            setActiveTab('report');
+          } else if (!hasUploadedResume) {
+            setActiveTab('drop-zone');
+          }
+        }
+        if (activeTab === 'report' && !canAccessSummary) {
+          setActiveTab('drop-zone');
+        }
+      }, [activeTab, hasUploadedResume, canAccessSummary, cheatingTerminated]);
+
+      // Close interview immediately for cheating if camera percentage drops below 60% during Guided Interview
+      useEffect(() => {
+        if (activeTab !== 'interview' || cheatingTerminated) return;
+        if (cameraEnabled && faceConfidence >= 60) return;
+
+        const timer = setTimeout(() => {
+          const reason = !cameraEnabled
+            ? 'Interview closed due to suspected cheating: camera feed was disabled or blocked during the live round.'
+            : `Interview closed due to suspected cheating: camera face presence dropped to ${faceConfidence}% (below the required 60% minimum).`;
+
+          setCheatingTerminated(true);
+          setCheatingReason(reason);
+
+          const terminatedRecord = {
+            ...currentCandidate,
+            status: 'TERMINATED (CHEATING DETECTED - CAMERA < 60%)',
+            overallScore: 0,
+            cheatingDetected: true,
+            cheatingReason: reason,
+            evaluations: [
+              ...evaluations,
+              {
+                questionText: interviewQuestions[currentQIndex]?.text || 'Live Proctoring Integrity Check',
+                category: 'Proctoring Integrity',
+                candidateAnswerText: '[Session terminated automatically due to camera < 60%]',
+                score: 0,
+                verdict: 'FAILED',
+                feedback: reason
+              }
+            ],
+            savedAt: new Date().toLocaleString()
+          };
+
+          setCurrentCandidate(terminatedRecord);
+          saveCandidateToDatabase(terminatedRecord);
+          setActiveTab('report');
+        }, 600);
+
+        return () => clearTimeout(timer);
+      }, [activeTab, cameraEnabled, faceConfidence, cheatingTerminated]);
+
+      useEffect(() => {
+        const startCamera = async () => {
+          if (!navigator.mediaDevices?.getUserMedia) {
+            setPresenceStatus('Camera not supported in this browser');
+            setCameraError('Your browser does not support webcam access.');
+            return;
+          }
+
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+            streamRef.current = stream;
+            setCameraEnabled(true);
+            setPresenceStatus('Camera active — detecting you now');
+            setCameraError('');
+
+            if (videoRef.current) {
+              videoRef.current.srcObject = stream;
+              await videoRef.current.play();
+            }
+
+            const interval = setInterval(() => {
+              const video = videoRef.current;
+              const canvas = canvasRef.current;
+              if (!video || !canvas || video.readyState < 2) return;
+
+              const ctx = canvas.getContext('2d', { willReadFrequently: true });
+              if (!ctx) return;
+
+              const width = 64;
+              const height = 64;
+              canvas.width = width;
+              canvas.height = height;
+              ctx.drawImage(video, 0, 0, width, height);
+
+              const imageData = ctx.getImageData(0, 0, width, height);
+              const data = imageData.data;
+              const totalPixels = width * height;
+              const gray = new Float32Array(totalPixels);
+              const isSkin = new Uint8Array(totalPixels);
+
+              let centerSkin = 0, centerTotal = 0;
+              let borderSkin = 0, borderTotal = 0;
+              let brightnessSum = 0;
+              let motionSum = 0;
+
+              for (let y = 0; y < height; y++) {
+                for (let x = 0; x < width; x++) {
+                  const idx = y * width + x;
+                  const p = idx * 4;
+                  const r = data[p], g = data[p + 1], b = data[p + 2];
+                  const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+                  gray[idx] = lum;
+                  brightnessSum += lum;
+
+                  if (prevGrayFrameRef.current) {
+                    motionSum += Math.abs(lum - prevGrayFrameRef.current[idx]);
+                  }
+
+                  const skin = r > 85 && g > 35 && b > 18 && (Math.max(r, g, b) - Math.min(r, g, b) > 12) && r > g && r > b;
+                  if (skin) isSkin[idx] = 1;
+
+                  const dx = (x - 32) / 18;
+                  const dy = (y - 30) / 22;
+                  if (dx * dx + dy * dy <= 1.0) {
+                    centerTotal++;
+                    if (skin) centerSkin++;
+                  } else {
+                    borderTotal++;
+                    if (skin) borderSkin++;
+                  }
+                }
+              }
+
+              // 1. Skin distribution & center-vs-border contrast
+              const centerSkinRatio = Math.min(1, (centerSkin / Math.max(1, centerTotal)) * 1.6);
+              const borderSkinRatio = borderSkin / Math.max(1, borderTotal);
+              const borderSkinContrast = Math.max(0, Math.min(1, (centerSkin / Math.max(1, centerTotal)) - borderSkinRatio + 0.45));
+
+              // 2. Bilateral symmetry across vertical midline inside face oval
+              let symDiffSum = 0, symCount = 0;
+              for (let y = 12; y < 52; y++) {
+                for (let x = 16; x < 32; x++) {
+                  const left = gray[y * width + x];
+                  const right = gray[y * width + (width - 1 - x)];
+                  symDiffSum += Math.abs(left - right) / 255;
+                  symCount++;
+                }
+              }
+              const bilateralSymmetry = Math.max(0, Math.min(1, 1 - (symDiffSum / Math.max(1, symCount)) * 2.2));
+
+              // 3. Haar-like eye band vs forehead/cheek contrast + nose/mouth structure
+              const zoneAvg = (x0, y0, x1, y1) => {
+                let s = 0, c = 0;
+                for (let y = y0; y < y1; y++) {
+                  for (let x = x0; x < x1; x++) {
+                    s += gray[y * width + x];
+                    c++;
+                  }
+                }
+                return c ? s / (c * 255) : 0;
+              };
+              const forehead = zoneAvg(22, 12, 42, 20);
+              const eyeBand = zoneAvg(18, 22, 46, 30);
+              const cheekBand = zoneAvg(18, 31, 46, 40);
+              const mouthBand = zoneAvg(22, 41, 42, 49);
+
+              const eyeHaarContrast = Math.max(0, Math.min(1, ((forehead + cheekBand) * 0.5 - eyeBand) * 5.0 + 0.35));
+              const noseMouthStructure = Math.max(0, Math.min(1, Math.abs(cheekBand - mouthBand) * 4.5 + 0.25));
+
+              // 4. Sobel edge density in central face box
+              let edgeSum = 0, edgeCount = 0;
+              for (let y = 14; y < 50; y++) {
+                for (let x = 16; x < 48; x++) {
+                  const gx = Math.abs(gray[y * width + (x + 1)] - gray[y * width + (x - 1)]);
+                  const gy = Math.abs(gray[(y + 1) * width + x] - gray[(y - 1) * width + x]);
+                  if (gx + gy > 28) edgeSum++;
+                  edgeCount++;
+                }
+              }
+              const edgeDensity = Math.min(1, (edgeSum / Math.max(1, edgeCount)) * 2.8);
+
+              // 5. Lighting & Liveness motion
+              const avgBrightness = brightnessSum / totalPixels;
+              const lightingQuality = avgBrightness < 30 || avgBrightness > 235
+                ? 0.1
+                : Math.max(0.2, Math.min(1, 1 - Math.abs(avgBrightness - 128) / 135));
+              const livenessMotion = prevGrayFrameRef.current
+                ? Math.min(1, (motionSum / totalPixels) / 18)
+                : 0.35;
+              prevGrayFrameRef.current = gray;
+
+              // Score with trained Face Recognition Logistic Model
+              const fm = faceModelRef.current;
+              const feat = [
+                centerSkinRatio,
+                borderSkinContrast,
+                bilateralSymmetry,
+                eyeHaarContrast,
+                noseMouthStructure,
+                edgeDensity,
+                lightingQuality,
+                livenessMotion
+              ];
+              let z = fm.bias || -5.9387;
+              for (let i = 0; i < feat.length; i++) {
+                z += (fm.weights[i] || 0) * feat[i];
+              }
+              const rawProb = z > 20 ? 1 : z < -20 ? 0 : 1 / (1 + Math.exp(-z));
+
+              // Smooth EMA + hysteresis to prevent interview flickering
+              const alpha = fm.smoothing?.emaAlpha ?? 0.35;
+              const smoothed = emaScoreRef.current === 0 ? rawProb : (alpha * rawProb + (1 - alpha) * emaScoreRef.current);
+              emaScoreRef.current = smoothed;
+
+              const verifyThresh = fm.smoothing?.verifyThreshold ?? 0.62;
+              const dropThresh = fm.smoothing?.dropThreshold ?? 0.35;
+              const isVerified = verifiedStateRef.current ? smoothed >= dropThresh : smoothed >= verifyThresh;
+              verifiedStateRef.current = isVerified;
+
+              // 64-dim L2-normalized central face embedding for continuous identity verification
+              let idMatchPct = null;
+              if (isVerified) {
+                const emb = new Float32Array(64);
+                let normSq = 0;
+                for (let by = 0; by < 8; by++) {
+                  for (let bx = 0; bx < 8; bx++) {
+                    const v = zoneAvg(16 + bx * 4, 14 + by * 4, 20 + bx * 4, 18 + by * 4);
+                    emb[by * 8 + bx] = v;
+                    normSq += v * v;
+                  }
+                }
+                const norm = Math.sqrt(normSq) || 1;
+                for (let k = 0; k < 64; k++) emb[k] /= norm;
+
+                if (!enrolledFaceRef.current) {
+                  enrolledFaceRef.current = emb;
+                  idMatchPct = 100;
+                } else {
+                  let dot = 0;
+                  for (let k = 0; k < 64; k++) dot += emb[k] * enrolledFaceRef.current[k];
+                  // Slowly adapt enrolled embedding during verified frames for smooth lighting changes
+                  for (let k = 0; k < 64; k++) enrolledFaceRef.current[k] = 0.92 * enrolledFaceRef.current[k] + 0.08 * emb[k];
+                  idMatchPct = Math.round(Math.max(0, Math.min(1, dot)) * 100);
+                }
+                setIdentityMatch(idMatchPct);
+              }
+
+              const confPct = Math.round(smoothed * 100);
+              setFaceConfidence(confPct);
+              setCameraVerified(isVerified);
+              setPresenceStatus(
+                isVerified
+                  ? `Face Verified (${confPct}%${idMatchPct !== null ? ` • ID Match ${idMatchPct}%` : ''})`
+                  : `Scanning face (${confPct}%) — center face & good light`
+              );
+
+              const now = Date.now();
+              if (isVerified && authUser?.email && now - lastCaptureAtRef.current >= 5000) {
+                lastCaptureAtRef.current = now;
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+                fetch(apiUrl('/api/camera/capture'), {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    userEmail: authUser.email,
+                    imageData: dataUrl,
+                    metadata: {
+                      source: 'webcam-face-model',
+                      confidence: confPct,
+                      identityMatch: idMatchPct,
+                      detectedAt: new Date().toISOString()
+                    }
+                  })
+                }).catch(() => {});
+                setCaptureCount(prev => prev + 1);
+              }
+            }, 250);
+
+            return () => clearInterval(interval);
+          } catch (err) {
+            setPresenceStatus('Camera access blocked');
+            setCameraError('Please allow camera permission to detect your face.');
+          }
+        };
+
+        startCamera();
+
+        return () => {
+          if (streamRef.current) {
+            streamRef.current.getTracks().forEach(track => track.stop());
+          }
+        };
+      }, []);
+
+      // Save database to localStorage on state changes
+      useEffect(() => {
+        try {
+          localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(applicantDb));
+        } catch (e) {}
+      }, [applicantDb]);
+
+      // Save new candidate to Database (local + secure backend)
+      const saveCandidateToDatabase = (candRecord) => {
+        const updatedDb = [candRecord, ...applicantDb.filter(a => a.id !== candRecord.id)];
+        setApplicantDb(updatedDb);
+        const token = localStorage.getItem('talentai_auth_token');
+        if (token) {
+          fetch(apiUrl('/api/applicants'), {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify(candRecord)
+          }).then(() => { if (canViewBackend) loadBackendData(); }).catch(() => {});
+        }
+      };
+
+      // Process uploaded resume file or preset
+      const handleFileProcess = async (fileName, presetCandidate, fileObj = null) => {
+        setIsAnalyzing(true);
+        let resumeText = fileName || '';
+        if (fileObj && typeof fileObj.text === 'function') {
+          try {
+            const raw = await fileObj.text();
+            resumeText = `${fileName} ${raw.slice(0, 6000)}`;
+          } catch (e) {}
+        }
+        setTimeout(() => {
+          setIsAnalyzing(false);
+          let newCand;
+          if (presetCandidate) {
+            newCand = presetCandidate;
+          } else {
+            const nowStr = new Date().toLocaleString();
+            const adaptiveQuestions = selectQuestionsFromTrainedModel(trainedModel, resumeText, 10);
+            newCand = {
+              id: `app-${Date.now()}`,
+              savedAt: nowStr,
+              name: fileName.replace(/\.[^/.]+$/, '').replace(/_/g, ' ') || 'Uploaded Applicant',
+              email: 'applicant.saved@enterprise-db.io',
+              phone: '+1 (555) 019-2831',
+              domain: 'Google Full Stack & System Engineering',
+              title: 'Software Engineer Applicant',
+              qualityScore: 94,
+              atsMatchScore: 92,
+              status: 'PENDING INTERVIEW',
+              overallScore: 0,
+              skills: ['Data Structures', 'Algorithms', 'System Design', 'Node.js', 'React', 'Docker'],
+              summary: `Uploaded resume (${fileName}). Deep expertise in software engineering and cloud microservices.`,
+              questions: adaptiveQuestions || [
+                {
+                  id: 'eng-algo-01',
+                  category: 'Algorithms',
+                  text: 'Question 1/10: How would you detect a cycle in a singly linked list using O(1) auxiliary memory space?',
+                  expectedKeyPoints: ["Floyd's Cycle Detection (Tortoise and Hare)", 'Slow pointer moves 1 step, fast pointer moves 2 steps', 'O(N) time complexity and O(1) space complexity'],
+                  googleBenchmarkSolution: 'Use Floyd\'s Cycle-Finding Algorithm (Tortoise and Hare) with two pointers. Time: O(N), Space: O(1).'
+                },
+                {
+                  id: 'eng-sys-03',
+                  category: 'System Design',
+                  text: 'Question 2/10: How do you design a distributed queueing system to reliably process 20,000+ transactions per second without duplicate execution?',
+                  expectedKeyPoints: ['Message broker partitioning (Kafka or Redis Streams consumer groups)', 'Idempotency keys to guarantee at-most-once side effects', 'Dead-letter queues (DLQ), retries with exponential backoff'],
+                  googleBenchmarkSolution: 'Partitioned Kafka or Redis Streams with consumer groups, idempotency keys, and exponential backoff retries with a DLQ.'
+                },
+                {
+                  id: 'eng-db-01',
+                  category: 'Database',
+                  text: 'Question 3/10: How do you diagnose and optimize a slow SQL query joining 4 large tables with tens of millions of rows?',
+                  expectedKeyPoints: ['Inspect query execution plan with EXPLAIN ANALYZE', 'Composite B-tree or covering indexes on join/filter columns', 'Partitioning, pagination (keyset vs offset), and read-through caching'],
+                  googleBenchmarkSolution: 'Inspect EXPLAIN ANALYZE, add composite/covering B-tree indexes, use keyset pagination, partitioning, and Redis caching.'
+                },
+                {
+                  id: 'eng-conc-01',
+                  category: 'Concurrency',
+                  text: 'Question 4/10: Explain how race conditions occur in asynchronous JavaScript/Node.js code and how to prevent them safely.',
+                  expectedKeyPoints: ['Interleaved await suspension points causing check-then-act races', 'Async mutex/semaphore or serialized promise queue', 'Database atomic updates or optimistic locking (versioning)'],
+                  googleBenchmarkSolution: 'Use async mutexes or serialized queues in-process, and atomic DB updates or optimistic locking across instances.'
+                },
+                {
+                  id: 'eng-sec-01',
+                  category: 'Security',
+                  text: 'Question 5/10: How do you defend web applications and APIs against SQL Injection, Cross-Site Scripting (XSS), and CSRF attacks?',
+                  expectedKeyPoints: ['Parameterized queries / prepared statements for SQL injection', 'Context-aware output encoding and strict Content Security Policy (CSP) for XSS', 'HttpOnly SameSite cookies and anti-CSRF tokens for CSRF'],
+                  googleBenchmarkSolution: 'Parameterized queries + output escaping & strict CSP + HttpOnly SameSite cookies with anti-CSRF tokens.'
+                },
+                {
+                  id: 'eng-fe-01',
+                  category: 'Frontend',
+                  text: 'Question 6/10: How do you eliminate layout thrashing and jank when rendering 10,000+ live updating rows in a React web application?',
+                  expectedKeyPoints: ['List virtualization (react-window / TanStack Virtual)', 'Batching updates with requestAnimationFrame or useTransition', 'CSS contain property and avoiding synchronous layout reads/writes'],
+                  googleBenchmarkSolution: 'Use react-window virtualization, batch updates via requestAnimationFrame or useTransition, and apply CSS contain.'
+                },
+                {
+                  id: 'eng-be-01',
+                  category: 'Backend',
+                  text: 'Question 7/10: Walk through how you would design a production Node.js/TypeScript backend service with resilience, observability, and clean error handling.',
+                  expectedKeyPoints: ['Layered architecture (routes, controllers, services, repositories)', 'Structured logging, distributed tracing (OpenTelemetry), and metrics', 'Circuit breakers, timeouts, graceful shutdown, and centralized error middleware'],
+                  googleBenchmarkSolution: 'Layered architecture, structured logs with OpenTelemetry tracing, timeouts, circuit breakers, and SIGTERM graceful shutdown.'
+                },
+                {
+                  id: 'eng-cloud-01',
+                  category: 'Cloud',
+                  text: 'Question 8/10: Explain how you containerize a production service with Docker and deploy it on Kubernetes with zero-downtime rollouts.',
+                  expectedKeyPoints: ['Multi-stage Docker builds with minimal non-root base image', 'Kubernetes readiness/liveness probes and resource limits', 'RollingUpdate or Blue-Green/Canary deployment with PodDisruptionBudget'],
+                  googleBenchmarkSolution: 'Multi-stage non-root Docker build, Kubernetes readiness/liveness probes, resource limits, and RollingUpdate maxUnavailable 0.'
+                },
+                {
+                  id: 'eng-ai-01',
+                  category: 'AI & ML',
+                  text: 'Question 9/10: How do you optimize retrieval quality and latency in a RAG pipeline over 1 million technical documents?',
+                  expectedKeyPoints: ['Hybrid retrieval combining dense vector search (HNSW) and sparse BM25', 'Cross-encoder reranking and semantic chunking with overlap', 'Embedding caching, metadata pre-filtering, and evaluation metrics (MRR/Recall@K)'],
+                  googleBenchmarkSolution: 'Hybrid BM25 + HNSW vector search, cross-encoder reranking, semantic chunking, caching, and Recall@K/MRR evaluation.'
+                },
+                {
+                  id: 'eng-test-01',
+                  category: 'Testing',
+                  text: 'Question 10/10: How would you design a balanced automated testing strategy for a full-stack web application in CI/CD?',
+                  expectedKeyPoints: ['Testing pyramid/trophy: fast unit tests, integration/API contract tests, focused E2E tests', 'Mocking external boundaries cleanly and deterministic test data seeding', 'CI gating, flaky test quarantine, and code/branch coverage thresholds'],
+                  googleBenchmarkSolution: 'Testing trophy with fast unit tests, integration/contract tests using deterministic fixtures, and Playwright E2E gated in CI.'
+                }
+              ],
+              evaluations: []
+            };
+          }
+
+          setCurrentCandidate(newCand);
+          setInterviewQuestions(newCand.questions);
+          setUploadedResumeName(fileName || newCand.name);
+          setCheatingTerminated(false);
+          setCheatingReason('');
+          setCurrentQIndex(0);
+          setEvaluations([]);
+          
+          // Save applicant resume to persistent Database immediately upon drop!
+          saveCandidateToDatabase(newCand);
+          if (canAccessInterview) {
+            setActiveTab('interview');
+          }
+        }, 600);
+      };
+
+      // Handle Answer Evaluation
+      const handleEvaluateAnswer = () => {
+        if (!candidateAnswer.trim()) return;
+        const currentQ = interviewQuestions[currentQIndex] || interviewQuestions[0];
+        
+        const evalResult = evaluateAnswerStrict(currentQ, candidateAnswer, trainedModel);
+        const newEval = {
+          questionText: currentQ.text,
+          category: currentQ.category,
+          candidateAnswerText: candidateAnswer,
+          score: evalResult.score,
+          verdict: evalResult.verdict,
+          statusBadge: evalResult.statusBadge,
+          badgeClass: evalResult.badgeClass,
+          feedback: evalResult.feedback,
+          googleSolution: evalResult.googleSolution
+        };
+
+        const updatedEvals = [...evaluations, newEval];
+        setEvaluations(updatedEvals);
+        setCandidateAnswer('');
+
+        if (currentQIndex + 1 < interviewQuestions.length) {
+          setCurrentQIndex(currentQIndex + 1);
+        } else {
+          // Finished all 10 questions! Pass only if user got at least 8 right answers
+          const correctCount = updatedEvals.filter(e => e.verdict === 'PASSED' || e.score >= 7).length;
+          const totalScoreSum = updatedEvals.reduce((acc, curr) => acc + curr.score, 0);
+          const overallPct = Math.round((totalScoreSum / (updatedEvals.length * 10)) * 100);
+          const passedRound = correctCount >= 8;
+          const finalDecision = passedRound
+            ? `PASSED (${correctCount}/${updatedEvals.length} RIGHT ANSWERS)`
+            : `REJECTED (${correctCount}/${updatedEvals.length} RIGHT — NEEDED 8/10)`;
+
+          const finalCandidateRecord = {
+            ...currentCandidate,
+            status: finalDecision,
+            overallScore: overallPct,
+            correctCount,
+            totalQuestions: updatedEvals.length,
+            evaluations: updatedEvals,
+            savedAt: new Date().toLocaleString()
+          };
+
+          setCurrentCandidate(finalCandidateRecord);
+          saveCandidateToDatabase(finalCandidateRecord); // Save full interview transcript to persistent DB!
+          setActiveTab('report');
+        }
+      };
+
+      // Filter Database Records
+      const filteredDbRecords = applicantDb.filter(app => {
+        const matchesSearch = dbSearch === '' || 
+          app.name.toLowerCase().includes(dbSearch.toLowerCase()) ||
+          app.domain.toLowerCase().includes(dbSearch.toLowerCase()) ||
+          app.email.toLowerCase().includes(dbSearch.toLowerCase());
+        const matchesStatus = dbFilterStatus === 'All' || 
+          (dbFilterStatus === 'HIRE' && (app.status.includes('HIRE') || app.status.includes('PASSED'))) ||
+          (dbFilterStatus === 'REJECT' && (app.status.includes('REJECT') || app.status.includes('TERMINATED')));
+        return matchesSearch && matchesStatus;
+      });
+
+      // Export DB as JSON file
+      const exportDatabaseJson = () => {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(applicantDb, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", `Applicant_Database_${Date.now()}.json`);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+      };
+
+      // Export DB as CSV file
+      const exportDatabaseCsv = () => {
+        let csv = `ID,SavedAt,Name,Email,Phone,Domain,QualityScore,ATSScore,InterviewScore,Status\n`;
+        applicantDb.forEach(app => {
+          csv += `"${app.id}","${app.savedAt}","${app.name}","${app.email}","${app.phone}","${app.domain}",${app.qualityScore},${app.atsMatchScore},${app.overallScore || 0},"${app.status}"\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.setAttribute('download', `Applicant_Database_Export_${Date.now()}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      };
+
+      // Delete record from DB
+      const deleteRecord = (id) => {
+        if (!canViewBackend) return;
+        if (confirm('Are you sure you want to remove this applicant record from the database?')) {
+          setApplicantDb(applicantDb.filter(a => a.id !== id));
+          const token = localStorage.getItem('talentai_auth_token');
+          if (token) {
+            fetch(apiUrl(`/api/applicants/${encodeURIComponent(id)}`), {
+              method: 'DELETE',
+              headers: { Authorization: `Bearer ${token}` }
+            }).then(() => loadBackendData()).catch(() => {});
+          }
+        }
+      };
+
+      // Initial Sign In Page Gate - Gentle & Welcoming Editorial Experience
+      if (!authUser) {
+        return (
+          <div className="min-h-screen text-slate-100 flex flex-col justify-between relative overflow-hidden">
+            {/* Hidden Media Elements for Smooth Background Face Presence */}
+            <video ref={videoRef} autoPlay playsInline muted className="hidden" />
+            <canvas ref={canvasRef} className="hidden" />
+
+            {/* Soft Ambient Aurora Mist */}
+            <div className="absolute -top-48 -left-48 w-[34rem] h-[34rem] bg-teal-400/12 rounded-full blur-[120px] pointer-events-none animate-pulseGlow"></div>
+            <div className="absolute top-1/4 -right-48 w-[32rem] h-[32rem] bg-indigo-400/14 rounded-full blur-[120px] pointer-events-none animate-float"></div>
+            <div className="absolute -bottom-48 left-1/3 w-[34rem] h-[34rem] bg-violet-400/10 rounded-full blur-[120px] pointer-events-none animate-pulseGlow"></div>
+
+            {/* Top Header Bar */}
+            <header className="border-b border-slate-700/30 bg-[#0b1120]/75 backdrop-blur-2xl px-6 py-4 z-20">
+              <div className="max-w-7xl mx-auto flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-teal-400/90 via-sky-400/90 to-indigo-400/90 flex items-center justify-center font-bold text-lg text-slate-950 shadow-aurora-soft">
+                    ✦
+                  </div>
+                  <div>
+                    <div className="flex items-center space-x-2">
+                      <span className="font-editorial font-semibold text-2xl tracking-tight text-white">Talent<span className="text-teal-300">AI</span></span>
+                      <span className="text-[10px] uppercase font-semibold tracking-widest px-2.5 py-0.5 rounded-full bg-teal-500/10 text-teal-200 border border-teal-400/25">Calm Screening</span>
+                    </div>
+                    <p className="text-xs text-slate-400 hidden sm:block">Thoughtful AI Technical Screening & Guided Interview</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="rounded-full border border-slate-700/60 bg-slate-900/70 px-3.5 py-1.5 text-[11px] font-medium text-slate-300 flex items-center gap-2">
+                    <span className={`h-2 w-2 rounded-full inline-block transition-colors ${cameraEnabled && cameraVerified ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]' : 'bg-amber-300/80'}`}></span>
+                    <span>{presenceStatus}</span>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            {/* Center Editorial Welcome & Sign In */}
+            <main className="flex-1 flex items-center justify-center p-4 sm:p-8 z-10 my-4">
+              <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                {/* Left: Gentle Editorial Intro */}
+                <div className="lg:col-span-6 space-y-6 text-left px-2">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-400/20 text-teal-200 text-xs font-medium">
+                    <span className="h-1.5 w-1.5 rounded-full bg-teal-300"></span>
+                    Designed for a calm, distraction-free interview
+                  </div>
+                  <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-white leading-[1.15] tracking-tight">
+                    Take a breath. <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-200 via-sky-200 to-indigo-200">Show what you can build.</span>
+                  </h1>
+                  <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-md">
+                    Share your resume, preview tailored engineering topics at your own pace, and answer thoughtfully with gentle live camera guidance.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                    <div className="pro-card rounded-2xl p-4">
+                      <div className="text-teal-300 text-sm font-semibold">1. Share CV</div>
+                      <p className="text-[11px] text-slate-400 mt-1">Topics adapt softly to your real experience.</p>
+                    </div>
+                    <div className="pro-card rounded-2xl p-4">
+                      <div className="text-sky-300 text-sm font-semibold">2. Smooth Cam</div>
+                      <p className="text-[11px] text-slate-400 mt-1">No jarring alerts — calm presence verification.</p>
+                    </div>
+                    <div className="pro-card rounded-2xl p-4">
+                      <div className="text-indigo-300 text-sm font-semibold">3. Clear Notes</div>
+                      <p className="text-[11px] text-slate-400 mt-1">Constructive feedback and reference guidance.</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right: Frosted Sign-In Card */}
+                <div className="lg:col-span-6 glass-panel rounded-[28px] p-6 sm:p-9 w-full relative">
+                  <div className="mb-6">
+                    <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-white">
+                      {isRegisterMode ? 'Create your space' : 'Welcome back'}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                      {isRegisterMode 
+                        ? 'Create a candidate account to start your guided technical session.' 
+                        : 'Sign in whenever you feel ready to begin.'}
+                    </p>
+                  </div>
+
+                  {/* Mode Switcher Tabs */}
+                  <div className="grid grid-cols-2 bg-slate-950/60 p-1 rounded-2xl border border-slate-700/50 mb-6">
+                    <button
+                      type="button"
+                      onClick={() => { setIsRegisterMode(false); setLoginStatusMsg(''); }}
+                      className={`py-2.5 text-xs font-semibold rounded-xl transition-all ${
+                        !isRegisterMode 
+                          ? 'bg-slate-800/90 text-teal-200 border border-teal-400/25 shadow-sm' 
+                          : 'text-slate-400 hover:text-slate-200'
+                      }`}
+                    >
+                      Sign In
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setIsRegisterMode(true); setLoginStatusMsg(''); }}
+                      className={`py-2.5 text-xs font-semibold rounded-xl transition-all ${
+                        isRegisterMode 
+                          ? 'bg-slate-800/90 text-teal-200 border border-teal-400/25 shadow-sm' 
+                          : 'text-slate-400 hover:text-slate-200'
+                      }`}
+                    >
+                      Create Account
+                    </button>
+                  </div>
+
+                  {loginStatusMsg && (
+                    <div className={`mb-5 p-3.5 rounded-2xl text-xs font-medium border animate-fadeIn flex items-center space-x-2 ${
+                      loginStatusMsg.includes('✔') 
+                        ? 'bg-emerald-500/10 text-emerald-200 border-emerald-400/30' 
+                        : 'bg-rose-500/10 text-rose-200 border-rose-400/30'
+                    }`}>
+                      <span>{loginStatusMsg}</span>
+                    </div>
+                  )}
+
+                  <form onSubmit={handleAuthSubmit} className="space-y-4">
+                    {isRegisterMode && (
+                      <div>
+                        <label className="block text-xs font-medium text-slate-300 mb-1.5">Full Name</label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="e.g. Sarah Jenkins"
+                          value={loginName}
+                          onChange={(e) => setLoginName(e.target.value)}
+                          className="w-full px-4 py-3 bg-slate-950/60 border border-slate-700/60 rounded-2xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 transition-all"
+                        />
+                      </div>
+                    )}
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="you@example.com"
+                        value={loginEmail}
+                        onChange={(e) => setLoginEmail(e.target.value)}
+                        className="w-full px-4 py-3 bg-slate-950/60 border border-slate-700/60 rounded-2xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 transition-all"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+                      <input
+                        type="password"
+                        required
+                        placeholder="••••••••"
+                        value={loginPassword}
+                        onChange={(e) => setLoginPassword(e.target.value)}
+                        className="w-full px-4 py-3 bg-slate-950/60 border border-slate-700/60 rounded-2xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 transition-all font-mono"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full py-3.5 btn-aurora text-slate-950 text-xs sm:text-sm font-bold rounded-2xl flex items-center justify-center space-x-2 mt-4 cursor-pointer"
+                    >
+                      <span>{isRegisterMode ? 'Create Account & Continue →' : 'Continue to Session →'}</span>
+                    </button>
+                  </form>
+
+                  {/* Google Connection Divider & Action */}
+                  <div className="my-5 flex items-center gap-3">
+                    <div className="h-px flex-1 bg-slate-800"></div>
+                    <span className="text-[11px] uppercase tracking-wider text-slate-500 font-medium">or</span>
+                    <div className="h-px flex-1 bg-slate-800"></div>
+                  </div>
+
+                  {googleConfig.enabled ? (
+                    <div ref={googleBtnContainerRef} className="flex justify-center"></div>
+                  ) : (
+                    <div className="space-y-3">
+                      <button
+                        type="button"
+                        onClick={() => { setShowGoogleConnect(prev => !prev); setLoginStatusMsg(''); }}
+                        className="w-full py-3 px-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-semibold flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+                      >
+                        <svg className="w-4 h-4" viewBox="0 0 24 24">
+                          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                        </svg>
+                        <span>Continue with Google</span>
+                      </button>
+
+                      {showGoogleConnect && (
+                        <div className="rounded-2xl border border-slate-700/70 bg-slate-950/75 p-4 space-y-3 animate-fadeIn">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-semibold text-slate-200">Connect your Google Account</span>
+                            <span className="text-[10px] text-teal-300 bg-teal-500/10 px-2 py-0.5 rounded-full border border-teal-400/20">Google Sign-In</span>
+                          </div>
+                          <input
+                            type="email"
+                            placeholder="yourname@gmail.com"
+                            value={googleEmail}
+                            onChange={(e) => setGoogleEmail(e.target.value)}
+                            className="w-full px-3.5 py-2.5 bg-slate-900/90 border border-slate-700/70 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/60"
+                          />
+                          <input
+                            type="text"
+                            placeholder="Display Name (optional)"
+                            value={googleName}
+                            onChange={(e) => setGoogleName(e.target.value)}
+                            className="w-full px-3.5 py-2.5 bg-slate-900/90 border border-slate-700/70 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/60"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleGoogleAuth({ email: googleEmail, name: googleName })}
+                            className="w-full py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold transition-colors cursor-pointer"
+                          >
+                            Verify &amp; Sign In with Google →
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="mt-5 pt-4 border-t border-slate-800/70 flex items-center justify-between text-[11px] text-slate-400">
+                    <span>Camera check</span>
+                    <span className={cameraVerified ? 'text-emerald-300 font-medium' : 'text-amber-200/80'}>
+                      {cameraVerified ? '✓ Gentle face check ready' : 'Checking softly in background'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </main>
+
+            <footer className="border-t border-slate-800/60 py-4 text-center text-xs text-slate-500 z-10 bg-[#0b1120]/80">
+              TalentAI — Calm Technical Screening & Guided Interview Space
+            </footer>
+          </div>
+        );
+      }
+
+      return (
+        <div className="min-h-screen flex flex-col relative">
+          {/* Persistent Hidden Media Elements for Continuous Face Recognition */}
+          <video ref={videoRef} autoPlay playsInline muted className="hidden" />
+          <canvas ref={canvasRef} className="hidden" />
+
+          {/* Gentle Ambient Glows */}
+          <div className="fixed -top-48 -left-48 w-[30rem] h-[30rem] bg-teal-400/8 rounded-full blur-[120px] pointer-events-none"></div>
+          <div className="fixed top-1/3 -right-48 w-[28rem] h-[28rem] bg-indigo-400/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+          {/* Header */}
+          <header className="bg-[#0b1120]/80 backdrop-blur-2xl border-b border-slate-800/70 sticky top-0 z-50">
+            <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+              
+              <div className="flex items-center space-x-3 cursor-pointer shrink-0" onClick={() => setActiveTab('drop-zone')}>
+                <div className="h-9 w-9 rounded-2xl bg-gradient-to-tr from-teal-400/90 via-sky-400/90 to-indigo-400/90 flex items-center justify-center font-bold text-base text-slate-950 shadow-aurora-soft">
+                  ✦
+                </div>
+                <div>
+                  <div className="flex items-center space-x-2">
+                    <span className="font-editorial font-semibold text-xl tracking-tight text-white">Talent<span className="text-teal-300">{canViewBackend ? 'Studio' : 'AI'}</span></span>
+                    {canViewBackend && (
+                      <span className="text-[10px] uppercase font-semibold tracking-widest px-2.5 py-0.5 rounded-full bg-teal-500/10 text-teal-200 border border-teal-400/25">
+                        Backend Active ({applicantDb.length} Records • Saves: {captureCount})
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-slate-400 hidden sm:block">{canViewBackend ? 'Developer & Interviewer Workspace' : 'Calm Technical Interview Space'}</p>
+                </div>
+              </div>
+
+              {/* Navigation & User Actions */}
+              <div className="flex items-center space-x-3 overflow-x-auto">
+                <nav className="flex items-center space-x-1 bg-slate-950/60 p-1 rounded-2xl border border-slate-800/80">
+                  {[
+                    { id: 'drop-zone', label: '1. Share Resume' },
+                    { id: 'interview', label: '2. Guided Interview' },
+                    { id: 'report', label: '3. Summary' },
+                    { id: 'mock-interview', label: 'Mock Interview' },
+                    ...(canViewBackend ? [
+                      { id: 'database', label: `Applicant DB (${applicantDb.length})` },
+                      { id: 'backend', label: 'Backend Console' }
+                    ] : [])
+                  ].map(step => {
+                    const isLocked = (step.id === 'interview' && !canAccessInterview) || (step.id === 'report' && !canAccessSummary);
+                    const lockHint = step.id === 'interview'
+                      ? (cheatingTerminated ? 'Interview closed due to cheating (camera < 60%)' : !hasUploadedResume ? 'Upload your resume first' : (!cameraVerified || faceConfidence < 60 ? 'Camera must be >= 60%' : ''))
+                      : (step.id === 'report' && !canAccessSummary ? 'Upload your resume first' : '');
+                    return (
+                      <button
+                        key={step.id}
+                        onClick={() => {
+                          if (isLocked) return;
+                          setActiveTab(step.id);
+                        }}
+                        disabled={isLocked}
+                        title={lockHint}
+                        className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                          activeTab === step.id
+                            ? 'bg-slate-800/90 text-teal-200 border border-teal-400/30 shadow-sm'
+                            : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/40'
+                        } ${isLocked ? 'opacity-40 cursor-not-allowed' : ''}`}
+                      >
+                        {step.label}
+                      </button>
+                    );
+                  })}
+                </nav>
+
+                {authUser ? (
+                  <div className="flex items-center space-x-2.5 bg-slate-900/80 border border-slate-700/60 rounded-2xl px-3 py-1.5 shrink-0">
+                    <div className="h-7 w-7 rounded-xl bg-gradient-to-tr from-teal-400 to-indigo-400 flex items-center justify-center font-bold text-xs text-slate-950">
+                      {authUser.name.charAt(0)}
+                    </div>
+                    <div className="text-left hidden md:block">
+                      <p className="text-xs font-semibold text-white leading-none">{authUser.name}</p>
+                      <span className="text-[10px] font-medium text-teal-300/90">{authUser.role}</span>
+                    </div>
+                    <button
+                      onClick={() => {
+                        resetAuthSession();
+                        setShowLoginModal(true);
+                      }}
+                      className="ml-1 text-slate-400 hover:text-rose-300 text-xs font-medium px-2 py-0.5 rounded-lg hover:bg-rose-500/10 transition-colors"
+                      title="Sign Out"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => {
+                      resetAuthSession();
+                      setShowLoginModal(true);
+                      setLoginStatusMsg('');
+                    }}
+                    className="px-4 py-2 rounded-xl btn-aurora text-slate-950 text-xs font-bold cursor-pointer"
+                  >
+                    Sign In
+                  </button>
+                )}
+              </div>
+
+            </div>
+          </header>
+
+          {/* Body */}
+          <main className="max-w-7xl mx-auto px-4 py-8 flex-1 w-full z-10">
+            
+            {/* STEP 1: MODERN RESUME INTAKE & SESSION READINESS */}
+            {activeTab === 'drop-zone' && (
+              <div className="max-w-5xl mx-auto animate-fadeIn space-y-6">
+                
+                {/* Top Section Title Bar */}
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-teal-200 bg-teal-500/10 px-3 py-1 rounded-full border border-teal-400/20">
+                      <span className="h-1.5 w-1.5 rounded-full bg-teal-300"></span>
+                      Step 1 • Session Setup
+                    </div>
+                    <h1 className="font-editorial text-3xl sm:text-4xl font-semibold text-white mt-3 tracking-tight">
+                      Upload your resume to begin
+                    </h1>
+                    <p className="text-sm text-slate-400 mt-1.5 max-w-xl leading-relaxed">
+                      We&rsquo;ll review your background and tailor 10 relevant engineering questions. Complete at least 8 right answers to pass.
+                    </p>
+                  </div>
+                  <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400 bg-slate-900/70 border border-slate-800 px-3.5 py-2 rounded-2xl">
+                    <span className="h-2 w-2 rounded-full bg-teal-400"></span>
+                    <span>10 Questions • Pass: 8/10</span>
+                  </div>
+                </div>
+
+                {/* Balanced 2-Column Workspace */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                  
+                  {/* Left: Primary Resume Drop Card */}
+                  <div className="lg:col-span-7 glass-panel rounded-[28px] p-6 sm:p-8 flex flex-col justify-between">
+                    <div
+                      onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                      onDragLeave={() => setIsDragging(false)}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        setIsDragging(false);
+                        const file = e.dataTransfer.files[0];
+                        if (file) handleFileProcess(file.name, null, file);
+                      }}
+                      className={`flex-1 flex flex-col items-center justify-center border border-dashed rounded-3xl p-8 sm:p-10 text-center relative group cursor-pointer transition-all duration-300 ${
+                        isDragging
+                          ? 'border-teal-300 bg-teal-500/10 scale-[1.01]'
+                          : 'border-slate-700/80 hover:border-teal-400/60 bg-slate-950/45 hover:bg-slate-950/65'
+                      }`}
+                    >
+                      <input
+                        type="file"
+                        accept=".pdf,.docx,.txt"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) handleFileProcess(file.name, null, file);
+                        }}
+                        className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
+                      />
+
+                      {/* Clean SVG Document Upload Icon */}
+                      <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-teal-500/15 to-indigo-500/15 border border-teal-400/25 flex items-center justify-center text-teal-200 mb-5 group-hover:scale-105 transition-transform shadow-sm">
+                        <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.75">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                        </svg>
+                      </div>
+
+                      <h3 className="font-editorial text-xl font-semibold text-white">
+                        {isDragging ? 'Release to upload your resume' : 'Drag & drop your resume here'}
+                      </h3>
+                      <p className="text-xs text-slate-400 mt-1.5 max-w-xs leading-relaxed">
+                        or click anywhere in this area to browse from your computer
+                      </p>
+
+                      <div className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-aurora text-slate-950 text-xs font-bold shadow-sm pointer-events-none">
+                        <span>Select Resume File</span>
+                        <span>→</span>
+                      </div>
+
+                      {/* Supported Formats */}
+                      <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+                        {['PDF', 'DOCX', 'TXT'].map(ext => (
+                          <span key={ext} className="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-800 text-[10px] font-semibold tracking-wider text-slate-400">
+                            {ext}
+                          </span>
+                        ))}
+                        <span className="text-[11px] text-slate-500 ml-1">• Max 10 MB</span>
+                      </div>
+
+                      {isAnalyzing && (
+                        <div className="mt-5 inline-flex items-center gap-2.5 text-xs font-medium text-teal-200 bg-teal-500/15 px-4 py-2 rounded-full border border-teal-400/30">
+                          <span className="h-2 w-2 rounded-full bg-teal-300 animate-ping"></span>
+                          <span>Analyzing your profile &amp; preparing interview...</span>
+                        </div>
+                      )}
+                      {uploadedResumeName && !isAnalyzing && (
+                        <div className="mt-5 inline-flex items-center gap-2.5 text-xs font-medium text-emerald-200 bg-emerald-500/10 px-4 py-2 rounded-full border border-emerald-400/30">
+                          <span>✓ Ready: {uploadedResumeName}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Right: Session Overview & Camera Readiness Panel */}
+                  <div className="lg:col-span-5 pro-card rounded-[28px] p-6 sm:p-7 flex flex-col justify-between space-y-6">
+                    <div className="space-y-5">
+                      <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
+                        <h2 className="text-sm font-semibold text-white">What to expect</h2>
+                        <span className="text-[11px] text-slate-400">3 simple steps</span>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="flex items-start gap-3.5">
+                          <div className="h-7 w-7 rounded-xl bg-teal-500/15 border border-teal-400/25 text-teal-200 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</div>
+                          <div>
+                            <h3 className="text-xs font-semibold text-slate-100">Skill &amp; Domain Calibration</h3>
+                            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Your CV helps select 10 relevant engineering questions aligned with your stack (8/10 right answers to pass).</p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start gap-3.5">
+                          <div className="h-7 w-7 rounded-xl bg-sky-500/15 border border-sky-400/25 text-sky-200 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</div>
+                          <div>
+                            <h3 className="text-xs font-semibold text-slate-100">Optional Mock Interview Warm-Up</h3>
+                            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Review engineering notes &amp; practice separately anytime in the Mock Interview tab.</p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start gap-3.5">
+                          <div className="h-7 w-7 rounded-xl bg-indigo-500/15 border border-indigo-400/25 text-indigo-200 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</div>
+                          <div>
+                            <h3 className="text-xs font-semibold text-slate-100">Structured Summary &amp; Feedback</h3>
+                            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Receive clear notes on technical coverage and benchmark approaches.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Camera Readiness Status Card */}
+                    <div className="bg-slate-950/60 border border-slate-800/90 rounded-2xl p-4 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-slate-300">Camera &amp; Presence Check</span>
+                        <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                          cameraVerified
+                            ? 'bg-emerald-500/10 text-emerald-300 border-emerald-400/30'
+                            : 'bg-amber-500/10 text-amber-200 border-amber-400/30'
+                        }`}>
+                          {cameraVerified ? 'Ready' : 'Checking'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 leading-relaxed">
+                        {cheatingTerminated
+                          ? 'Your previous interview was closed due to low camera presence (< 60%). Upload a resume to start a new session.'
+                          : !hasUploadedResume
+                            ? 'Upload your resume on the left to unlock Guided Interview and Summary.'
+                            : canAccessInterview
+                              ? `Resume uploaded & face verified (${faceConfidence}%). You are ready to begin.`
+                              : `Camera face signal must be at least 60% (currently ${faceConfidence}%).`}
+                      </p>
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!canAccessInterview) return;
+                            setCurrentQIndex(0);
+                            setEvaluations([]);
+                            setActiveTab('interview');
+                          }}
+                          disabled={!canAccessInterview}
+                          className="flex-1 py-2.5 px-4 btn-aurora text-slate-950 text-xs font-bold rounded-xl disabled:opacity-45 disabled:cursor-not-allowed"
+                        >
+                          {cheatingTerminated
+                            ? 'Session Closed (Cheating)'
+                            : !hasUploadedResume
+                              ? 'Upload Resume First'
+                              : canAccessInterview
+                                ? 'Start Guided Interview →'
+                                : 'Camera ≥ 60% Required'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('mock-interview')}
+                          className="py-2.5 px-3.5 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/70 text-xs font-semibold rounded-xl transition-colors"
+                        >
+                          Open Mock Interview
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            )}
+
+            {/* SEPARATE MOCK INTERVIEW & ENGINEERING NOTES SECTION */}
+            {activeTab === 'mock-interview' && (() => {
+              const domains = ['All', 'System Design', 'Algorithms', 'Databases', 'Frontend', 'Backend & APIs', 'Security & Cloud'];
+              const filteredNotes = mockDomainFilter === 'All'
+                ? MOCK_ENGINEERING_NOTES
+                : MOCK_ENGINEERING_NOTES.filter(n => n.domain === mockDomainFilter);
+              const filteredQuestions = mockDomainFilter === 'All'
+                ? MOCK_PRACTICE_QUESTIONS
+                : MOCK_PRACTICE_QUESTIONS.filter(q => q.domain === mockDomainFilter);
+              const activeMockQ = filteredQuestions.find(q => q.id === activeMockId) || filteredQuestions[0] || MOCK_PRACTICE_QUESTIONS[0];
+              const activeDraft = mockAnswersMap[activeMockQ.id] || '';
+              const activeFeedback = mockResultsMap[activeMockQ.id] || null;
+              const isRevealed = Boolean(mockRevealMap[activeMockQ.id]);
+
+              return (
+                <div className="max-w-6xl mx-auto animate-fadeIn space-y-6">
+                  {/* Mock Interview Header Banner */}
+                  <div className="glass-panel rounded-[28px] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div>
+                      <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-indigo-200 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-400/25">
+                        <span className="h-1.5 w-1.5 rounded-full bg-indigo-300"></span>
+                        Independent Practice Space • Not Graded or Logged
+                      </div>
+                      <h1 className="font-editorial text-3xl font-semibold text-white mt-2.5">
+                        Mock Interview &amp; Engineering Notes
+                      </h1>
+                      <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                        Review curated engineering notes and practice separate mock questions at your own pace. Nothing here appears in or affects your official interview rounds.
+                      </p>
+                    </div>
+
+                    {/* View Switcher */}
+                    <div className="flex items-center gap-1 bg-slate-950/70 p-1 rounded-2xl border border-slate-800 shrink-0 self-start">
+                      {[
+                        { id: 'split', label: 'Notes + Practice' },
+                        { id: 'notes', label: 'Engineering Notes' },
+                        { id: 'practice', label: 'Practice Q&A' }
+                      ].map(v => (
+                        <button
+                          key={v.id}
+                          onClick={() => setMockSubView(v.id)}
+                          className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+                            mockSubView === v.id
+                              ? 'bg-slate-800/90 text-teal-200 border border-teal-400/25'
+                              : 'text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          {v.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Domain Filter Pills */}
+                  <div className="flex flex-wrap items-center gap-2 px-1">
+                    {domains.map(dom => (
+                      <button
+                        key={dom}
+                        onClick={() => setMockDomainFilter(dom)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                          mockDomainFilter === dom
+                            ? 'bg-teal-500/15 text-teal-200 border-teal-400/35'
+                            : 'bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+                        }`}
+                      >
+                        {dom}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Content Grid */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    {/* Engineering Notes Column */}
+                    {(mockSubView === 'split' || mockSubView === 'notes') && (
+                      <div className={`${mockSubView === 'notes' ? 'lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-5' : 'lg:col-span-5 space-y-4'}`}>
+                        {filteredNotes.map(note => (
+                          <div key={note.id} className="pro-card rounded-[24px] p-5 sm:p-6 space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-500/10 text-teal-200 border border-teal-400/20">
+                                {note.domain}
+                              </span>
+                              <span className="text-[11px] text-slate-500">Study Note</span>
+                            </div>
+                            <h3 className="font-editorial text-lg font-semibold text-white">{note.title}</h3>
+                            <p className="text-xs text-slate-400 leading-relaxed">{note.summary}</p>
+                            <ul className="space-y-2 pt-1">
+                              {note.bullets.map((b, i) => (
+                                <li key={i} className="flex items-start gap-2 text-xs text-slate-300 leading-relaxed">
+                                  <span className="text-teal-300 mt-0.5">•</span>
+                                  <span>{b}</span>
+                                </li>
+                              ))}
+                            </ul>
+                            <div className="bg-slate-950/70 border border-slate-800/80 rounded-xl px-3.5 py-2.5 text-[11px] font-mono text-sky-200/90">
+                              {note.cheatSheet}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Mock Practice Questions Column */}
+                    {(mockSubView === 'split' || mockSubView === 'practice') && (
+                      <div className={`${mockSubView === 'practice' ? 'lg:col-span-12' : 'lg:col-span-7'} space-y-5`}>
+                        
+                        {/* Question Selector Strip */}
+                        <div className="pro-card rounded-[24px] p-5 space-y-3">
+                          <div className="flex items-center justify-between">
+                            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                              Separate Mock Questions ({filteredQuestions.length})
+                            </h2>
+                            <span className="text-[11px] text-slate-500">Excluded from official rounds</span>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            {filteredQuestions.map((mq, idx) => {
+                              const isSelected = mq.id === activeMockQ.id;
+                              const done = Boolean(mockResultsMap[mq.id]);
+                              return (
+                                <button
+                                  key={mq.id}
+                                  onClick={() => setActiveMockId(mq.id)}
+                                  className={`text-left p-3.5 rounded-2xl border transition-all ${
+                                    isSelected
+                                      ? 'bg-slate-800/85 border-teal-400/40 text-white'
+                                      : 'bg-slate-950/50 border-slate-800/80 text-slate-300 hover:border-slate-700'
+                                  }`}
+                                >
+                                  <div className="flex items-center justify-between text-[10px] mb-1">
+                                    <span className="font-semibold text-indigo-300 uppercase">{mq.domain}</span>
+                                    <span className={done ? 'text-emerald-300 font-semibold' : 'text-slate-500'}>
+                                      {done ? '✓ Practiced' : mq.difficulty}
+                                    </span>
+                                  </div>
+                                  <div className="text-xs font-medium line-clamp-2 leading-snug">{idx + 1}. {mq.prompt}</div>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        {/* Active Mock Question Studio */}
+                        <div className="glass-panel rounded-[28px] p-6 sm:p-7 space-y-5">
+                          <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
+                            <div className="flex items-center gap-2">
+                              <span className="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-200 border border-indigo-400/25">
+                                {activeMockQ.domain}
+                              </span>
+                              <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-900 text-slate-300 border border-slate-700/70">
+                                {activeMockQ.difficulty}
+                              </span>
+                            </div>
+                            <span className="text-[11px] text-slate-400">Practice Mode Only</span>
+                          </div>
+
+                          <p className="font-editorial text-lg sm:text-xl text-white leading-relaxed">
+                            &ldquo;{activeMockQ.prompt}&rdquo;
+                          </p>
+
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <label className="text-xs font-medium text-slate-300">Your Practice Answer</label>
+                              <span className="text-[11px] text-slate-500">Not saved to candidate database</span>
+                            </div>
+                            <textarea
+                              rows={5}
+                              value={activeDraft}
+                              onChange={(e) => setMockAnswersMap(prev => ({ ...prev, [activeMockQ.id]: e.target.value }))}
+                              placeholder="Draft your explanation here to test your understanding..."
+                              className="w-full p-4 bg-slate-950/70 border border-slate-700/70 rounded-2xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 leading-relaxed"
+                            />
+                          </div>
+
+                          <div className="flex flex-wrap gap-3">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const feedback = evaluateMockPractice(activeMockQ, activeDraft);
+                                setMockResultsMap(prev => ({ ...prev, [activeMockQ.id]: feedback }));
+                              }}
+                              disabled={!activeDraft.trim()}
+                              className="flex-1 py-3 px-5 btn-aurora text-slate-950 font-bold text-xs rounded-2xl disabled:opacity-45"
+                            >
+                              Check Practice Answer
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setMockRevealMap(prev => ({ ...prev, [activeMockQ.id]: !prev[activeMockQ.id] }))}
+                              className="py-3 px-5 bg-slate-900/85 hover:bg-slate-800 text-slate-200 border border-slate-700/70 font-semibold text-xs rounded-2xl transition-colors"
+                            >
+                              {isRevealed ? 'Hide Reference Answer' : 'Show Reference Answer'}
+                            </button>
+                          </div>
+
+                          {activeFeedback && (
+                            <div className={`rounded-2xl p-4 border text-xs space-y-2 animate-fadeIn ${
+                              activeFeedback.tone === 'emerald'
+                                ? 'bg-emerald-500/10 border-emerald-400/30 text-emerald-100'
+                                : activeFeedback.tone === 'sky'
+                                  ? 'bg-sky-500/10 border-sky-400/30 text-sky-100'
+                                  : 'bg-amber-500/10 border-amber-400/30 text-amber-100'
+                            }`}>
+                              <div className="font-semibold">{activeFeedback.level}</div>
+                              <p className="text-slate-300 leading-relaxed">{activeFeedback.note}</p>
+                              {activeFeedback.missing.length > 0 && (
+                                <div className="pt-1 text-[11px] text-slate-300">
+                                  <span className="font-semibold text-slate-200">Hints to consider: </span>
+                                  {activeFeedback.missing.join(' • ')}
+                                </div>
+                              )}
+                            </div>
+                          )}
+
+                          {isRevealed && (
+                            <div className="rounded-2xl p-4 bg-slate-950/75 border border-teal-400/25 space-y-2 animate-fadeIn">
+                              <div className="text-[11px] font-semibold uppercase tracking-wider text-teal-300">Reference Engineering Answer</div>
+                              <p className="text-xs text-slate-200 leading-relaxed">{activeMockQ.referenceAnswer}</p>
+                              <div className="flex flex-wrap gap-1.5 pt-1">
+                                {activeMockQ.hints.map((h, i) => (
+                                  <span key={i} className="text-[10px] px-2.5 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800">
+                                    {h}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* STEP 2: LIVE INTERVIEW (OPEN ONLY AFTER RESUME UPLOAD + CAMERA >= 60%) */}
+            {activeTab === 'interview' && hasUploadedResume && !cheatingTerminated && (
+              <div className="max-w-5xl mx-auto animate-fadeIn grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-8 glass-panel rounded-[28px] p-7 sm:p-8 space-y-6">
+                  
+                  <div className="space-y-3 border-b border-slate-800/80 pb-5">
+                    <div className="flex justify-between items-center">
+                      <div>
+                        <span className="text-[11px] font-medium text-teal-300">Question {currentQIndex + 1} of {interviewQuestions.length}</span>
+                        <h2 className="font-editorial text-2xl font-semibold text-white mt-0.5">Guided Technical Conversation</h2>
+                      </div>
+                      <span className="text-xs font-medium text-slate-400 bg-slate-900/80 px-3 py-1 rounded-full border border-slate-700/60">
+                        {interviewQuestions[currentQIndex]?.category || 'Engineering'}
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-teal-400 via-sky-400 to-indigo-400 rounded-full transition-all duration-500"
+                        style={{ width: `${((currentQIndex + 1) / Math.max(1, interviewQuestions.length)) * 100}%` }}
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div className="bg-slate-950/60 p-6 sm:p-7 rounded-2xl border border-slate-800/80 space-y-2">
+                    <p className="font-editorial text-lg sm:text-xl text-white leading-relaxed">
+                      &ldquo;{interviewQuestions[currentQIndex]?.text}&rdquo;
+                    </p>
+                    <p className="text-[11px] text-slate-400 pt-1">
+                      Take your time — explain your architecture, trade-offs, and reasoning clearly.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <label className="block text-xs font-medium text-slate-300">Your Response</label>
+                      <span className="text-[11px] text-slate-500">{candidateAnswer.trim() ? `${candidateAnswer.trim().split(/\s+/).length} words` : 'Start typing whenever ready'}</span>
+                    </div>
+                    <textarea
+                      rows={6}
+                      value={candidateAnswer}
+                      onChange={(e) => setCandidateAnswer(e.target.value)}
+                      placeholder="Walk through your approach step by step..."
+                      className="w-full p-4 bg-slate-950/70 border border-slate-700/70 rounded-2xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 leading-relaxed transition-all"
+                    />
+                  </div>
+
+                  {(!cameraEnabled || !cameraVerified) && (
+                    <div className="rounded-2xl border border-amber-400/25 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+                      Your camera feed paused briefly — you can continue typing calmly while it reconnects.
+                    </div>
+                  )}
+
+                  <button
+                    onClick={handleEvaluateAnswer}
+                    disabled={!candidateAnswer.trim()}
+                    className="w-full py-3.5 btn-aurora disabled:opacity-45 text-slate-950 font-bold text-xs sm:text-sm rounded-2xl cursor-pointer"
+                  >
+                    {currentQIndex + 1 === interviewQuestions.length ? 'Submit Final Response & View Summary →' : `Save & Continue to Question ${currentQIndex + 2} →`}
+                  </button>
+
+                </div>
+
+                {/* Gentle Live Presence Mirror Card */}
+                <div className="lg:col-span-4 pro-card rounded-[28px] p-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-200">Live Presence Mirror</span>
+                    <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${cameraVerified ? 'bg-emerald-500/10 text-emerald-300 border-emerald-400/30' : 'bg-amber-500/10 text-amber-200 border-amber-400/30'}`}>
+                      {cameraVerified ? 'Smooth • Verified' : 'Adjusting'}
+                    </span>
+                  </div>
+
+                  <div className={`relative rounded-2xl overflow-hidden bg-slate-950 aspect-[4/3] border-2 transition-all duration-500 ${cameraVerified ? 'border-teal-400/40 shadow-[0_0_24px_rgba(45,212,191,0.14)]' : 'border-slate-700/60'}`}>
+                    <video
+                      ref={mirrorVideoRef}
+                      autoPlay
+                      playsInline
+                      muted
+                      className="w-full h-full object-cover scale-x-[-1]"
+                    />
+                    {!cameraEnabled && (
+                      <div className="absolute inset-0 flex items-center justify-center text-xs text-slate-400 p-4 text-center">
+                        Camera preview appears here once enabled
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between items-center bg-slate-950/60 px-3.5 py-2.5 rounded-xl border border-slate-800/80">
+                      <span className="text-slate-400">Face Signal (Min 60%)</span>
+                      <span className={`font-semibold ${faceConfidence < 60 ? 'text-rose-400' : faceConfidence < 70 ? 'text-amber-300' : 'text-teal-300'}`}>{faceConfidence}%</span>
+                    </div>
+                    {identityMatch !== null && (
+                      <div className="flex justify-between items-center bg-slate-950/60 px-3.5 py-2.5 rounded-xl border border-slate-800/80">
+                        <span className="text-slate-400">Identity Continuity</span>
+                        <span className="font-semibold text-sky-300">{identityMatch}%</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {faceConfidence < 60 && (
+                    <div className="rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-[11px] text-rose-200 font-medium">
+                      Warning: Camera signal below 60%. Closing interview for integrity violation...
+                    </div>
+                  )}
+
+                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                    Keep your face clearly visible (≥ 60%). Dropping below 60% automatically closes the interview.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* STEP 3: SUMMARY REPORT (OPEN ONLY AFTER RESUME UPLOAD) */}
+            {activeTab === 'report' && canAccessSummary && (
+              <div className="space-y-6 max-w-4xl mx-auto animate-fadeIn">
+                <div className="glass-panel rounded-[28px] p-8 space-y-6">
+                  
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-800/80 pb-6 gap-4">
+                    <div>
+                      <span className="text-[11px] font-medium text-teal-300">Session Complete</span>
+                      <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-white mt-1">{currentCandidate.name} — Assessment Summary</h1>
+                      <p className="text-xs text-slate-400 mt-1">
+                        {canViewBackend ? `Record ID: ${currentCandidate.id} • ` : ''}
+                        Right Answers: {currentCandidate.correctCount ?? currentCandidate.evaluations.filter(e => e.verdict === 'PASSED' || e.score >= 7).length}/{currentCandidate.totalQuestions ?? Math.max(10, currentCandidate.evaluations.length)} (Pass: 8/10) • Overall Score: {currentCandidate.overallScore || 0}%
+                      </p>
+                    </div>
+
+                    <div className={`px-4 py-2 rounded-2xl font-semibold text-xs tracking-wide border ${
+                      currentCandidate.status.includes('REJECT') || currentCandidate.status.includes('TERMINATED') || currentCandidate.status.includes('CHEATING')
+                        ? 'bg-rose-500/15 text-rose-200 border-rose-400/40'
+                        : 'bg-emerald-500/10 text-emerald-200 border-emerald-400/30'
+                    }`}>
+                      {currentCandidate.status}
+                    </div>
+                  </div>
+
+                  {(cheatingTerminated || currentCandidate.cheatingDetected) && (
+                    <div className="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-5 space-y-1.5">
+                      <div className="text-xs font-bold uppercase tracking-wider text-rose-300">
+                        Interview Closed — Cheating / Integrity Violation
+                      </div>
+                      <p className="text-xs text-rose-100/90 leading-relaxed">
+                        {cheatingReason || currentCandidate.cheatingReason || 'Camera presence dropped below 60% during the live interview.'}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="space-y-4">
+                    <h3 className="text-sm font-semibold text-slate-200">Question-by-Question Notes</h3>
+                    {currentCandidate.evaluations.length === 0 ? (
+                      <div className="bg-slate-950/55 p-6 rounded-2xl border border-slate-800/80 text-xs text-slate-300 leading-relaxed">
+                        Your resume is ready, and no interview answers have been submitted yet. Complete the Guided Interview to view your question-by-question evaluation notes.
+                      </div>
+                    ) : (
+                      currentCandidate.evaluations.map((ev, idx) => (
+                        <div key={idx} className="bg-slate-950/55 p-5 rounded-2xl border border-slate-800/80 space-y-2.5 text-xs">
+                          <div className="flex justify-between gap-4 font-semibold text-slate-200">
+                            <span>Q{idx+1}: {ev.questionText}</span>
+                            <span className={`shrink-0 ${ev.score < 4 ? 'text-rose-300' : 'text-emerald-300'}`}>
+                              {ev.score}/10 ({ev.verdict})
+                            </span>
+                          </div>
+                          <p className="text-slate-300 leading-relaxed">&ldquo;{ev.candidateAnswerText}&rdquo;</p>
+                          <p className="text-slate-300 bg-slate-900/75 p-3.5 rounded-xl border border-slate-800/80 leading-relaxed">{ev.feedback}</p>
+                        </div>
+                      ))
+                    )}
+                  </div>
+
+                  <div className="flex space-x-3 pt-2">
+                    <button onClick={() => window.print()} className="flex-1 py-3 btn-aurora text-slate-950 font-bold text-xs rounded-2xl">
+                      Print or Save Summary PDF
+                    </button>
+                    {canViewBackend ? (
+                      <button onClick={() => setActiveTab('database')} className="px-6 py-3 bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700/60 font-semibold text-xs rounded-2xl transition-all">
+                        View in Interviewer Database
+                      </button>
+                    ) : null}
+                  </div>
+
+                </div>
+              </div>
+            )}
+
+            {/* STEP 5: APPLICANT DATABASE MANAGER (DEVELOPER & INTERVIEWER ONLY) */}
+            {activeTab === 'database' && canViewBackend && (
+              <div className="space-y-6 max-w-6xl mx-auto animate-fadeIn">
+                
+                {/* Database Banner */}
+                <div className="bg-gradient-to-r from-purple-950/60 via-fuchsia-950/40 to-slate-950/80 border border-fuchsia-500/30 rounded-3xl p-8 shadow-[0_25px_70px_rgba(0,0,0,0.6)] backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-80 h-80 bg-fuchsia-600/15 rounded-full blur-3xl pointer-events-none"></div>
+                  <div>
+                    <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-500/40 shadow-[0_0_12px_rgba(16,185,129,0.25)]">
+                      Persistent Local Storage Active
+                    </span>
+                    <h1 className="text-3xl font-extrabold text-white mt-2 font-sans">
+                      Applicant Database & Archived Records
+                    </h1>
+                    <p className="text-xs text-slate-300 mt-1">
+                      {applicantDb.length} total applicant resume records and complete interview transcripts stored in backend database.
+                    </p>
+                  </div>
+
+                  {/* DB Controls */}
+                  <div className="flex items-center space-x-3">
+                    <button
+                      onClick={exportDatabaseCsv}
+                      className="px-4 py-2.5 bg-[#080314] hover:bg-[#100626] text-slate-200 font-bold text-xs rounded-xl border border-purple-500/30 flex items-center space-x-2 transition-all"
+                    >
+                      <span>📊 Export CSV</span>
+                    </button>
+                    <button
+                      onClick={exportDatabaseJson}
+                      className="px-4 py-2.5 bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs rounded-xl shadow-[0_0_20px_rgba(217,70,239,0.4)] border border-fuchsia-400/40 flex items-center space-x-2 transition-all"
+                    >
+                      <span>💾 Export Full JSON Database</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Filter & Search Bar */}
+                <div className="pro-card rounded-3xl p-6 shadow-xl space-y-4 border border-purple-500/20">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <input
+                      type="text"
+                      placeholder="Search database by applicant name, domain, email..."
+                      value={dbSearch}
+                      onChange={(e) => setDbSearch(e.target.value)}
+                      className="w-full sm:w-80 px-4 py-2.5 bg-[#080314]/90 border border-purple-500/30 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-500/30 transition-all shadow-inner"
+                    />
+
+                    <div className="flex items-center space-x-2 bg-[#070210]/60 p-1 rounded-xl border border-purple-500/20">
+                      {['All', 'HIRE', 'REJECT'].map(st => (
+                        <button
+                          key={st}
+                          onClick={() => setDbFilterStatus(st)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                            dbFilterStatus === st ? 'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-[0_0_12px_rgba(217,70,239,0.3)]' : 'text-slate-400 hover:text-slate-200'
+                          }`}
+                        >
+                          {st}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Database Records Table */}
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-purple-500/20 text-slate-400 uppercase tracking-wider font-semibold">
+                          <th className="py-3 px-4">Saved Date</th>
+                          <th className="py-3 px-4">Applicant Name</th>
+                          <th className="py-3 px-4">Technical Domain</th>
+                          <th className="py-3 px-4">Resume Score</th>
+                          <th className="py-3 px-4">Interview %</th>
+                          <th className="py-3 px-4">Decision</th>
+                          <th className="py-3 px-4 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-purple-500/10 text-slate-200">
+                        {filteredDbRecords.map(app => (
+                          <tr key={app.id} className="hover:bg-purple-950/30 transition-colors">
+                            <td className="py-4 px-4 text-slate-400">{app.savedAt}</td>
+                            <td className="py-4 px-4 font-bold text-white">
+                              <div>{app.name}</div>
+                              <div className="text-[11px] text-slate-400 font-normal">{app.email}</div>
+                            </td>
+                            <td className="py-4 px-4 text-fuchsia-300 font-semibold">{app.domain}</td>
+                            <td className="py-4 px-4 text-fuchsia-400 font-black">{app.qualityScore}/100</td>
+                            <td className="py-4 px-4 text-emerald-400 font-black">{app.overallScore || 0}%</td>
+                            <td className="py-4 px-4">
+                              <span className={`px-2.5 py-1 rounded-full font-black text-[10px] uppercase ${
+                                app.status.includes('HIRE') || app.status.includes('PASSED')
+                                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
+                                  : 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-[0_0_10px_rgba(244,63,94,0.2)]'
+                              }`}>
+                                {app.status}
+                              </span>
+                            </td>
+                            <td className="py-4 px-4 text-right space-x-2">
+                              <button
+                                onClick={() => {
+                                  setCurrentCandidate(app);
+                                  setSelectedDbRecord(app);
+                                  setActiveTab('report');
+                                }}
+                                className="px-3 py-1.5 bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white rounded-lg font-bold border border-fuchsia-400/30 shadow-[0_0_10px_rgba(217,70,239,0.3)] transition-all"
+                              >
+                                View Transcript
+                              </button>
+                              <button
+                                onClick={() => deleteRecord(app.id)}
+                                className="px-2.5 py-1.5 bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 rounded-lg font-bold transition-colors"
+                                title="Delete Record"
+                              >
+                                🗑️
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                </div>
+
+              </div>
+            )}
+
+            {/* STEP 6: DEVELOPER & INTERVIEWER BACKEND CONSOLE */}
+            {activeTab === 'backend' && canViewBackend && (
+              <div className="space-y-6 max-w-6xl mx-auto animate-fadeIn">
+                <div className="bg-gradient-to-r from-indigo-950/70 via-purple-950/50 to-slate-950/80 border border-cyan-500/30 rounded-3xl p-8 shadow-[0_25px_70px_rgba(0,0,0,0.6)] backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                  <div>
+                    <span className="text-xs font-extrabold uppercase tracking-widest text-cyan-300 bg-cyan-500/15 px-3 py-1 rounded-full border border-cyan-500/40">
+                      Restricted: Developer & Interviewer Only ({authUser?.role})
+                    </span>
+                    <h1 className="text-3xl font-extrabold text-white mt-2 font-sans">
+                      Backend Telemetry, Models & Security Audit
+                    </h1>
+                    <p className="text-xs text-slate-300 mt-1">
+                      Hidden from Candidate and public views. Protected by HMAC-SHA256 tokens and RBAC.
+                    </p>
+                  </div>
+                  <button
+                    onClick={loadBackendData}
+                    className="px-4 py-2.5 bg-cyan-600/80 hover:bg-cyan-500 text-white rounded-xl text-xs font-bold border border-cyan-400/40 transition-all"
+                  >
+                    🔄 Refresh Backend State
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div className="glass-panel rounded-2xl p-5 border border-purple-500/20">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Server Uptime</div>
+                    <div className="text-2xl font-black text-emerald-400 mt-1">{backendOverview ? `${backendOverview.uptimeSeconds}s` : 'Connecting...'}</div>
+                  </div>
+                  <div className="glass-panel rounded-2xl p-5 border border-purple-500/20">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Saved Applicants</div>
+                    <div className="text-2xl font-black text-fuchsia-400 mt-1">{backendOverview?.counts?.applicants ?? applicantDb.length}</div>
+                  </div>
+                  <div className="glass-panel rounded-2xl p-5 border border-purple-500/20">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">NLP Corpus</div>
+                    <div className="text-2xl font-black text-cyan-400 mt-1">{backendOverview?.nlpModel?.corpusQuestions?.toLocaleString() || '50,016'} Qs</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">Acc: {backendOverview?.nlpModel?.metrics?.verdictAccuracyPercent ?? 86.7}%</div>
+                  </div>
+                  <div className="glass-panel rounded-2xl p-5 border border-purple-500/20">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Face Model</div>
+                    <div className="text-2xl font-black text-amber-300 mt-1">{backendOverview?.faceModel?.metrics?.accuracy ?? 100}% Val</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">Captures: {backendOverview?.counts?.cameraCaptures ?? captureCount}</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="glass-panel rounded-3xl p-6 border border-purple-500/20">
+                    <h3 className="text-sm font-extrabold text-white uppercase tracking-wider mb-4">Registered Users ({backendOverview?.users?.length || 0})</h3>
+                    <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                      {(backendOverview?.users || []).map(u => (
+                        <div key={u.id} className="flex items-center justify-between bg-[#070210]/80 px-3.5 py-2.5 rounded-xl border border-purple-500/15 text-xs">
+                          <div>
+                            <div className="font-bold text-white">{u.name}</div>
+                            <div className="text-[11px] text-slate-400">{u.email}</div>
+                          </div>
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">{u.role}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="glass-panel rounded-3xl p-6 border border-purple-500/20">
+                    <h3 className="text-sm font-extrabold text-white uppercase tracking-wider mb-4">Recent Auth Audit Logs</h3>
+                    <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                      {(backendOverview?.recentLogs || []).map(log => (
+                        <div key={log.id} className="flex items-center justify-between bg-[#070210]/80 px-3.5 py-2.5 rounded-xl border border-purple-500/15 text-xs">
+                          <div>
+                            <div className="font-bold text-slate-200">{log.email} <span className="text-slate-500">({log.role})</span></div>
+                            <div className="text-[10px] text-slate-500">{new Date(log.timestamp).toLocaleString()}</div>
+                          </div>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${log.status.includes('SUCCESS') ? 'bg-emerald-500/20 text-emerald-300' : log.status === 'FAILED' ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-700 text-slate-300'}`}>
+                            {log.status}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+          </main>
+
+          {/* Clean Authentication Modal */}
+          {showLoginModal && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-fadeIn">
+              <div className="glass-panel rounded-[28px] p-6 sm:p-8 max-w-md w-full relative overflow-hidden">
+                <button
+                  onClick={() => setShowLoginModal(false)}
+                  className="absolute top-5 right-5 text-slate-400 hover:text-white p-1.5 rounded-full hover:bg-slate-800/60 transition-colors"
+                >
+                  ✕
+                </button>
+
+                <div className="flex items-center space-x-3 mb-6">
+                  <div className="h-11 w-11 rounded-2xl bg-gradient-to-tr from-teal-400/90 via-sky-400/90 to-indigo-400/90 flex items-center justify-center text-slate-950 text-lg font-bold shadow-aurora-soft">
+                    ✦
+                  </div>
+                  <div>
+                    <h2 className="font-editorial text-xl font-semibold text-white">
+                      {isRegisterMode ? 'Create Account' : 'Sign In'}
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      {isRegisterMode ? 'Create a candidate profile for your session.' : 'Sign in to continue your technical interview.'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 bg-slate-950/60 p-1 rounded-2xl border border-slate-700/50 mb-5">
+                  <button
+                    type="button"
+                    onClick={() => { setIsRegisterMode(false); setLoginStatusMsg(''); }}
+                    className={`py-2 text-xs font-semibold rounded-xl transition-all ${
+                      !isRegisterMode ? 'bg-slate-800/90 text-teal-200 border border-teal-400/25' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    Sign In
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setIsRegisterMode(true); setLoginStatusMsg(''); }}
+                    className={`py-2 text-xs font-semibold rounded-xl transition-all ${
+                      isRegisterMode ? 'bg-slate-800/90 text-teal-200 border border-teal-400/25' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    Create Account
+                  </button>
+                </div>
+
+                {loginStatusMsg && (
+                  <div className={`mb-4 p-3 rounded-2xl text-xs font-medium border animate-fadeIn ${
+                    loginStatusMsg.includes('✔') 
+                      ? 'bg-emerald-500/10 text-emerald-200 border-emerald-400/30' 
+                      : 'bg-rose-500/10 text-rose-200 border-rose-400/30'
+                  }`}>
+                    {loginStatusMsg}
+                  </div>
+                )}
+
+                <form onSubmit={handleAuthSubmit} className="space-y-4">
+                  {isRegisterMode && (
+                    <div>
+                      <label className="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Sarah Jenkins"
+                        value={loginName}
+                        onChange={(e) => setLoginName(e.target.value)}
+                        className="w-full px-3.5 py-2.5 bg-slate-950/60 border border-slate-700/60 rounded-2xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 transition-all"
+                      />
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="you@example.com"
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      className="w-full px-3.5 py-2.5 bg-slate-950/60 border border-slate-700/60 rounded-2xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1">Password</label>
+                    <input
+                      type="password"
+                      required
+                      placeholder="••••••••"
+                      value={loginPassword}
+                      onChange={(e) => setLoginPassword(e.target.value)}
+                      className="w-full px-3.5 py-2.5 bg-slate-950/60 border border-slate-700/60 rounded-2xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/60 focus:ring-2 focus:ring-teal-400/20 transition-all font-mono"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3 btn-aurora text-slate-950 text-xs font-bold rounded-2xl mt-2 cursor-pointer"
+                  >
+                    {isRegisterMode ? 'Create Account & Continue' : 'Sign In & Continue'}
+                  </button>
+                </form>
+
+                <div className="my-4 flex items-center gap-3">
+                  <div className="h-px flex-1 bg-slate-800"></div>
+                  <span className="text-[11px] uppercase tracking-wider text-slate-500 font-medium">or</span>
+                  <div className="h-px flex-1 bg-slate-800"></div>
+                </div>
+
+                {googleConfig.enabled ? (
+                  <div ref={googleBtnContainerRef} className="flex justify-center"></div>
+                ) : (
+                  <div className="space-y-3">
+                    <button
+                      type="button"
+                      onClick={() => { setShowGoogleConnect(prev => !prev); setLoginStatusMsg(''); }}
+                      className="w-full py-2.5 px-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-100 text-xs font-semibold flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+                    >
+                      <svg className="w-4 h-4" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                      </svg>
+                      <span>Continue with Google</span>
+                    </button>
+
+                    {showGoogleConnect && (
+                      <div className="rounded-2xl border border-slate-700/70 bg-slate-950/75 p-4 space-y-2.5 animate-fadeIn">
+                        <input
+                          type="email"
+                          placeholder="yourname@gmail.com"
+                          value={googleEmail}
+                          onChange={(e) => setGoogleEmail(e.target.value)}
+                          className="w-full px-3.5 py-2 bg-slate-900/90 border border-slate-700/70 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/60"
+                        />
+                        <input
+                          type="text"
+                          placeholder="Display Name (optional)"
+                          value={googleName}
+                          onChange={(e) => setGoogleName(e.target.value)}
+                          className="w-full px-3.5 py-2 bg-slate-900/90 border border-slate-700/70 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400/60"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleGoogleAuth({ email: googleEmail, name: googleName })}
+                          className="w-full py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold transition-colors cursor-pointer"
+                        >
+                          Verify &amp; Sign In with Google →
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+              </div>
+            </div>
+          )}
+
+          <footer className="border-t border-slate-800/60 py-4 text-center text-xs text-slate-500 bg-[#0b1120]/80">
+            TalentAI — Calm Technical Screening & Guided Interview Space
+          </footer>
+
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<RecruiterApp />);
+  </script>
+</body>
+</html>
