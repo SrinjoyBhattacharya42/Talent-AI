@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: talentai-interview-platform
+    runtime: node
+    plan: free
+    buildCommand: "echo Ready"
+    startCommand: "node server/server.js"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: TALENTAI_JWT_SECRET
+        generateValue: true

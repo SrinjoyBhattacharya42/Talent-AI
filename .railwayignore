@@ -1,0 +1,6 @@
+node_modules
+.git
+.vscode
+*.log
+server/database.json.tmp
+server/data/engineering_questions_50k.jsonl
